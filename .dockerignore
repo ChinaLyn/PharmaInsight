@@ -1,0 +1,16 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+.git/
+.pytest_cache/
+
+data/*.db*
+demo/
+*.zip
+
+legacy/
+
+岗位定制简历/
+.DS_Store
+.ruff_cache/

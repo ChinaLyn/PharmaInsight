@@ -1,0 +1,604 @@
+[
+  {
+    "passages": [
+      {
+        "pmid": "37815923",
+        "offset": 0,
+        "length": 448
+      },
+      {
+        "pmid": "40894217",
+        "offset": 0,
+        "length": 408
+      },
+      {
+        "pmid": "39160676",
+        "offset": 0,
+        "length": 467
+      },
+      {
+        "pmid": "41367570",
+        "offset": 0,
+        "length": 335
+      },
+      {
+        "pmid": "41346774",
+        "offset": 0,
+        "length": 411
+      },
+      {
+        "pmid": "38034719",
+        "offset": 0,
+        "length": 306
+      }
+    ],
+    "execution": [
+      {
+        "skill": "cohort",
+        "action": "双源取证与筛选",
+        "step": 1,
+        "result": "42 项登记"
+      },
+      {
+        "skill": "trend",
+        "action": "年度变化",
+        "step": 2,
+        "result": "登记活动"
+      },
+      {
+        "skill": "region",
+        "action": "中国参与",
+        "step": 3,
+        "result": "中国参与"
+      },
+      {
+        "skill": "phase",
+        "action": "分期交叉分析",
+        "step": 4,
+        "result": "分期结构"
+      },
+      {
+        "skill": "evidence",
+        "action": "文献证据分级",
+        "step": 5,
+        "result": "摘要 6 篇，题录 0 篇"
+      },
+      {
+        "skill": "verify",
+        "action": "来源校验",
+        "step": 6,
+        "result": "编号与分组一致"
+      }
+    ],
+    "scope": {
+      "target": "ALK",
+      "disease": "NSCLC",
+      "live": true,
+      "regional": true,
+      "start": 2023,
+      "end": 2025,
+      "phases": [],
+      "years": [
+        2023,
+        2024,
+        2025
+      ],
+      "exclude_phases": [],
+      "exact_phase": false,
+      "statuses": [],
+      "exclude_statuses": [],
+      "mutation": false,
+      "compare": []
+    },
+    "fetched": "2026-12-27T04:49:14.339976+00:00",
+    "source": "live",
+    "raw_count": 96,
+    "regional_check": {
+      "china_ids": [
+        "NCT05765877",
+        "NCT05777278",
+        "NCT05801107",
+        "NCT05869162",
+        "NCT06092086",
+        "NCT06221670",
+        "NCT06254599",
+        "NCT06260553",
+        "NCT06282874",
+        "NCT06569420",
+        "NCT06749886",
+        "NCT06780839",
+        "NCT06785584",
+        "NCT06947694",
+        "NCT06953843"
+      ],
+      "joint_ids": [],
+      "annual": [
+        {
+          "year": 2023,
+          "total": 14,
+          "china": 5,
+          "share_pct": 35.7,
+          "china_only": 5,
+          "joint": 0,
+          "outside": 9,
+          "unknown": 0,
+          "partial_china": 0
+        },
+        {
+          "year": 2024,
+          "total": 16,
+          "china": 6,
+          "share_pct": 37.5,
+          "china_only": 6,
+          "joint": 0,
+          "outside": 6,
+          "unknown": 4,
+          "partial_china": 0
+        },
+        {
+          "year": 2025,
+          "total": 12,
+          "china": 4,
+          "share_pct": 33.3,
+          "china_only": 4,
+          "joint": 0,
+          "outside": 3,
+          "unknown": 5,
+          "partial_china": 0
+        }
+      ],
+      "china": 15,
+      "joint": 0,
+      "unknown": 9,
+      "outside": 18,
+      "china_only": 15
+    },
+    "annual": [
+      {
+        "year": 2023,
+        "trials": 14,
+        "papers": 392,
+        "delta": null
+      },
+      {
+        "year": 2024,
+        "trials": 16,
+        "papers": 408,
+        "delta": 2
+      },
+      {
+        "year": 2025,
+        "trials": 12,
+        "papers": 392,
+        "delta": -4
+      }
+    ],
+    "total": {
+      "trials": 42,
+      "sponsors": 34,
+      "papers": 1192
+    },
+    "registry": "https://clinicaltrials.gov/api/v2/studies?query.cond=NSCLC&query.term=ALK+AND+AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BStudyFirstPostDate%5DRANGE%5B2023-01-01%2C2025-12-31%5D&pageSize=500&countTotal=true&fields=NCTId%2CBriefTitle%2CLeadSponsorName%2CStudyFirstPostDate%2CPhase%2COverallStatus%2CInterventionName%2CCondition%2CLocationCountry%2CLocationCity",
+    "literature": [
+      "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE_ABS%3AALK+AND+TITLE_ABS%3ANSCLC+AND+SRC%3AMED+AND+PUB_YEAR%3A2023&format=json&pageSize=12&resultType=core",
+      "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE_ABS%3AALK+AND+TITLE_ABS%3ANSCLC+AND+SRC%3AMED+AND+PUB_YEAR%3A2024&format=json&pageSize=12&resultType=core",
+      "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE_ABS%3AALK+AND+TITLE_ABS%3ANSCLC+AND+SRC%3AMED+AND+PUB_YEAR%3A2025&format=json&pageSize=12&resultType=core"
+    ]
+  },
+  {
+    "passages": [
+      {
+        "pmid": "38034719",
+        "offset": 873,
+        "length": 213
+      },
+      {
+        "pmid": "40894217",
+        "offset": 0,
+        "length": 408
+      },
+      {
+        "pmid": "40027306",
+        "offset": 812,
+        "length": 452
+      },
+      {
+        "pmid": "37815923",
+        "offset": 0,
+        "length": 448
+      },
+      {
+        "pmid": "39160676",
+        "offset": 0,
+        "length": 467
+      },
+      {
+        "pmid": "41367570",
+        "offset": 0,
+        "length": 335
+      }
+    ],
+    "execution": [
+      {
+        "skill": "cohort",
+        "action": "双源取证与筛选",
+        "step": 1,
+        "result": "33 项登记"
+      },
+      {
+        "skill": "trend",
+        "action": "年度变化",
+        "step": 2,
+        "result": "登记活动"
+      },
+      {
+        "skill": "region",
+        "action": "中国参与",
+        "step": 3,
+        "result": "中国参与"
+      },
+      {
+        "skill": "phase",
+        "action": "分期交叉分析",
+        "step": 4,
+        "result": "分期结构"
+      },
+      {
+        "skill": "evidence",
+        "action": "文献证据分级",
+        "step": 5,
+        "result": "摘要 6 篇，题录 0 篇"
+      },
+      {
+        "skill": "verify",
+        "action": "来源校验",
+        "step": 6,
+        "result": "编号与分组一致"
+      }
+    ],
+    "scope": {
+      "target": "ALK",
+      "disease": "NSCLC",
+      "live": true,
+      "regional": true,
+      "start": 2023,
+      "end": 2025,
+      "phases": [
+        "2",
+        "3"
+      ],
+      "years": [
+        2023,
+        2024,
+        2025
+      ],
+      "exclude_phases": [],
+      "exact_phase": false,
+      "statuses": [],
+      "exclude_statuses": [],
+      "mutation": false,
+      "compare": []
+    },
+    "fetched": "2026-12-27T04:49:18.212739+00:00",
+    "source": "live",
+    "raw_count": 96,
+    "regional_check": {
+      "china_ids": [
+        "NCT05765877",
+        "NCT05777278",
+        "NCT05801107",
+        "NCT05869162",
+        "NCT06092086",
+        "NCT06221670",
+        "NCT06254599",
+        "NCT06260553",
+        "NCT06569420",
+        "NCT06749886",
+        "NCT06780839",
+        "NCT06947694",
+        "NCT06953843"
+      ],
+      "joint_ids": [],
+      "annual": [
+        {
+          "year": 2023,
+          "total": 12,
+          "china": 5,
+          "share_pct": 41.7,
+          "china_only": 5,
+          "joint": 0,
+          "outside": 7,
+          "unknown": 0,
+          "partial_china": 0
+        },
+        {
+          "year": 2024,
+          "total": 12,
+          "china": 5,
+          "share_pct": 41.7,
+          "china_only": 5,
+          "joint": 0,
+          "outside": 3,
+          "unknown": 4,
+          "partial_china": 0
+        },
+        {
+          "year": 2025,
+          "total": 9,
+          "china": 3,
+          "share_pct": 33.3,
+          "china_only": 3,
+          "joint": 0,
+          "outside": 2,
+          "unknown": 4,
+          "partial_china": 0
+        }
+      ],
+      "china": 13,
+      "joint": 0,
+      "unknown": 8,
+      "outside": 12,
+      "china_only": 13
+    },
+    "annual": [
+      {
+        "year": 2023,
+        "trials": 12,
+        "papers": 392,
+        "delta": null
+      },
+      {
+        "year": 2024,
+        "trials": 12,
+        "papers": 408,
+        "delta": 0
+      },
+      {
+        "year": 2025,
+        "trials": 9,
+        "papers": 392,
+        "delta": -3
+      }
+    ],
+    "total": {
+      "trials": 33,
+      "sponsors": 27,
+      "papers": 1192
+    },
+    "registry": "https://clinicaltrials.gov/api/v2/studies?query.cond=NSCLC&query.term=ALK+AND+AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BStudyFirstPostDate%5DRANGE%5B2023-01-01%2C2025-12-31%5D&pageSize=500&countTotal=true&fields=NCTId%2CBriefTitle%2CLeadSponsorName%2CStudyFirstPostDate%2CPhase%2COverallStatus%2CInterventionName%2CCondition%2CLocationCountry%2CLocationCity",
+    "literature": [
+      "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE_ABS%3AALK+AND+TITLE_ABS%3ANSCLC+AND+SRC%3AMED+AND+PUB_YEAR%3A2023&format=json&pageSize=12&resultType=core",
+      "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE_ABS%3AALK+AND+TITLE_ABS%3ANSCLC+AND+SRC%3AMED+AND+PUB_YEAR%3A2024&format=json&pageSize=12&resultType=core",
+      "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE_ABS%3AALK+AND+TITLE_ABS%3ANSCLC+AND+SRC%3AMED+AND+PUB_YEAR%3A2025&format=json&pageSize=12&resultType=core"
+    ]
+  },
+  {
+    "passages": [
+      {
+        "pmid": "41357608",
+        "offset": 150,
+        "length": 349
+      },
+      {
+        "pmid": "41459979",
+        "offset": 392,
+        "length": 379
+      },
+      {
+        "pmid": "41310794",
+        "offset": 312,
+        "length": 426
+      },
+      {
+        "pmid": "41846871",
+        "offset": 409,
+        "length": 461
+      },
+      {
+        "pmid": "41258561",
+        "offset": 376,
+        "length": 461
+      },
+      {
+        "pmid": "41253347",
+        "offset": 360,
+        "length": 409
+      }
+    ],
+    "execution": [
+      {
+        "skill": "cohort",
+        "action": "双源取证与筛选",
+        "step": 1,
+        "result": "187 项登记"
+      },
+      {
+        "skill": "region",
+        "action": "中国参与",
+        "step": 2,
+        "result": "中国参与"
+      },
+      {
+        "skill": "phase",
+        "action": "分期交叉分析",
+        "step": 3,
+        "result": "分期结构"
+      },
+      {
+        "skill": "evidence",
+        "action": "文献证据分级",
+        "step": 4,
+        "result": "摘要 6 篇，题录 0 篇"
+      },
+      {
+        "skill": "verify",
+        "action": "来源校验",
+        "step": 5,
+        "result": "编号与分组一致"
+      }
+    ],
+    "scope": {
+      "target": "HER2",
+      "disease": "breast cancer",
+      "live": false,
+      "regional": true,
+      "start": 2025,
+      "end": 2025,
+      "phases": [],
+      "years": [
+        2025
+      ],
+      "exclude_phases": [],
+      "exact_phase": false,
+      "statuses": [],
+      "exclude_statuses": [],
+      "mutation": false,
+      "compare": []
+    },
+    "fetched": "2026-12-27T04:49:22.502117+00:00",
+    "source": "live",
+    "raw_count": 249,
+    "regional_check": {
+      "china_ids": [
+        "NCT06756932",
+        "NCT06757634",
+        "NCT06760637",
+        "NCT06760819",
+        "NCT06769425",
+        "NCT06770296",
+        "NCT06790693",
+        "NCT06797622",
+        "NCT06825975",
+        "NCT06830889",
+        "NCT06832202",
+        "NCT06832904",
+        "NCT06839560",
+        "NCT06843681",
+        "NCT06846437",
+        "NCT06851442",
+        "NCT06856200",
+        "NCT06857305",
+        "NCT06860529",
+        "NCT06874933",
+        "NCT06890871",
+        "NCT06891833",
+        "NCT06892093",
+        "NCT06908668",
+        "NCT06909604",
+        "NCT06914440",
+        "NCT06927180",
+        "NCT06929325",
+        "NCT06942234",
+        "NCT06950086",
+        "NCT06954961",
+        "NCT06957379",
+        "NCT06957886",
+        "NCT06958627",
+        "NCT06964906",
+        "NCT06966700",
+        "NCT06967103",
+        "NCT06968585",
+        "NCT06970912",
+        "NCT06977893",
+        "NCT06992882",
+        "NCT06996093",
+        "NCT06998108",
+        "NCT07002177",
+        "NCT07003074",
+        "NCT07008976",
+        "NCT07014410",
+        "NCT07019363",
+        "NCT07023848",
+        "NCT07023861",
+        "NCT07036185",
+        "NCT07037199",
+        "NCT07043725",
+        "NCT07047365",
+        "NCT07047443",
+        "NCT07057427",
+        "NCT07061717",
+        "NCT07062965",
+        "NCT07065435",
+        "NCT07071337",
+        "NCT07093931",
+        "NCT07095023",
+        "NCT07100106",
+        "NCT07100600",
+        "NCT07113964",
+        "NCT07115095",
+        "NCT07117630",
+        "NCT07117864",
+        "NCT07130643",
+        "NCT07134153",
+        "NCT07136974",
+        "NCT07150208",
+        "NCT07152782",
+        "NCT07162051",
+        "NCT07162259",
+        "NCT07163481",
+        "NCT07179939",
+        "NCT07180082",
+        "NCT07180160",
+        "NCT07182721",
+        "NCT07196774",
+        "NCT07203729",
+        "NCT07205822",
+        "NCT07207070",
+        "NCT07235176",
+        "NCT07246317",
+        "NCT07254858",
+        "NCT07258108",
+        "NCT07263425",
+        "NCT07285382",
+        "NCT07294508",
+        "NCT07299825"
+      ],
+      "joint_ids": [
+        "NCT06756932",
+        "NCT06757634",
+        "NCT06760637",
+        "NCT06760819",
+        "NCT06790693",
+        "NCT06966700",
+        "NCT07062965",
+        "NCT07100106",
+        "NCT07205822"
+      ],
+      "annual": [
+        {
+          "year": 2025,
+          "total": 187,
+          "china": 92,
+          "share_pct": 49.2,
+          "china_only": 83,
+          "joint": 9,
+          "outside": 62,
+          "unknown": 33,
+          "partial_china": 0
+        }
+      ],
+      "china": 92,
+      "joint": 9,
+      "unknown": 33,
+      "outside": 62,
+      "china_only": 83
+    },
+    "annual": [
+      {
+        "year": 2025,
+        "trials": 187,
+        "papers": 3093,
+        "delta": null
+      }
+    ],
+    "total": {
+      "trials": 187,
+      "sponsors": 118,
+      "papers": 3093
+    },
+    "registry": "https://clinicaltrials.gov/api/v2/studies?query.cond=breast+cancer&query.term=%28HER2+OR+ERBB2%29+AND+AREA%5BStudyType%5DINTERVENTIONAL+AND+AREA%5BStudyFirstPostDate%5DRANGE%5B2025-01-01%2C2025-12-31%5D&pageSize=500&countTotal=true&fields=NCTId%2CBriefTitle%2CLeadSponsorName%2CStudyFirstPostDate%2CPhase%2COverallStatus%2CInterventionName%2CCondition%2CLocationCountry%2CLocationCity",
+    "literature": [
+      "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE_ABS%3AHER2+AND+TITLE_ABS%3A%22breast+cancer%22+AND+SRC%3AMED+AND+PUB_YEAR%3A2025&format=json&pageSize=12&resultType=core"
+    ]
+  }
+]

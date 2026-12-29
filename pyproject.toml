@@ -1,0 +1,21 @@
+[project]
+name = "pharmainsight"
+version = "1.0.0"
+description = "PharmaInsight: R&D trend and competitive intelligence for pharmaceutical research"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[project.scripts]
+pharma-cli = "src.cli:main"
+pharma-web = "src.web.server:main"
+pharma-mcp = "src.mcp_server:main"
+
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"

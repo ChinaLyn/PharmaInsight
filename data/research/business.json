@@ -1,0 +1,123 @@
+{
+  "fetched": "2026-12-27T05:14:33.621315+00:00",
+  "docs": {
+    "Z25": {
+      "company": "再鼎医药",
+      "form": "10-K",
+      "filed": "2026-02-26",
+      "accession": "0001704292-26-000015",
+      "index": "https://data.sec.gov/submissions/CIK0001704292.json",
+      "url": "https://www.sec.gov/Archives/edgar/data/1704292/000170429226000015/zlab-20251231.htm"
+    },
+    "Z23": {
+      "company": "再鼎医药",
+      "form": "10-K",
+      "filed": "2024-02-27",
+      "accession": "0001628280-24-007235",
+      "index": "https://data.sec.gov/submissions/CIK0001704292.json",
+      "url": "https://www.sec.gov/Archives/edgar/data/1704292/000162828024007235/zlab-20231231.htm"
+    },
+    "Z21": {
+      "company": "再鼎医药",
+      "form": "8-K",
+      "filed": "2021-06-01",
+      "accession": "0001193125-21-177816",
+      "index": "https://data.sec.gov/submissions/CIK0001704292.json",
+      "url": "https://www.sec.gov/Archives/edgar/data/1704292/000119312521177816/d329933d8k.htm"
+    },
+    "B25": {
+      "company": "BMS",
+      "form": "10-K",
+      "filed": "2026-02-11",
+      "accession": "0000014272-26-000004",
+      "index": "https://data.sec.gov/submissions/CIK0000014272.json",
+      "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427226000004/bmy-20251231.htm"
+    },
+    "A25": {
+      "company": "Amgen",
+      "form": "10-K",
+      "filed": "2026-02-13",
+      "accession": "0000318154-26-000010",
+      "index": "https://data.sec.gov/submissions/CIK0000318154.json",
+      "url": "https://www.sec.gov/Archives/edgar/data/318154/000031815426000010/amgn-20251231.htm"
+    },
+    "M21": {
+      "company": "Mirati",
+      "form": "8-K",
+      "filed": "2021-06-01",
+      "accession": "0001193125-21-177916",
+      "index": "https://data.sec.gov/submissions/CIK0001576263.json",
+      "url": "https://www.sec.gov/Archives/edgar/data/1576263/000119312521177916/d164956d8k.htm"
+    },
+    "M22": {
+      "company": "Mirati",
+      "form": "10-K",
+      "filed": "2023-02-28",
+      "accession": "0001628280-23-005576",
+      "index": "https://data.sec.gov/submissions/CIK0001576263.json",
+      "url": "https://www.sec.gov/Archives/edgar/data/1576263/000162828023005576/mrtx-20221231.htm"
+    }
+  },
+  "rows": [
+    {
+      "company": "再鼎医药",
+      "source": "Z25",
+      "api": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001704292.json",
+      "tags": [
+        "Revenues",
+        "ResearchAndDevelopmentExpense"
+      ],
+      "currency": "USD",
+      "values": [
+        [
+          398.988,
+          234.504
+        ],
+        [
+          460.156,
+          220.904
+        ]
+      ]
+    },
+    {
+      "company": "BMS",
+      "source": "B25",
+      "api": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000014272.json",
+      "tags": [
+        "Revenues",
+        "ResearchAndDevelopmentExpense"
+      ],
+      "currency": "USD",
+      "values": [
+        [
+          48300.0,
+          11159.0
+        ],
+        [
+          48194.0,
+          9951.0
+        ]
+      ]
+    },
+    {
+      "company": "Amgen",
+      "source": "A25",
+      "api": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000318154.json",
+      "tags": [
+        "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "ResearchAndDevelopmentExpenseExcludingAcquiredInProcessCost"
+      ],
+      "currency": "USD",
+      "values": [
+        [
+          33424.0,
+          5964.0
+        ],
+        [
+          36751.0,
+          7272.0
+        ]
+      ]
+    }
+  ]
+}

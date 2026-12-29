@@ -1,0 +1,752 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PharmaInsight · 研发情报工作台</title><link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#172f3b;background:#f4f7f9;font:14px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;--teal:#007f73;--sub:#637988;--line:#dfe7eb;--green:#0c9381;font-variant-numeric:tabular-nums}
+button,textarea,select,input{font:inherit;color:inherit}button,select{cursor:pointer}button,select,input,textarea{border:1px solid #d8e2e6;background:white;padding:8px 14px;border-radius:8px}a,.link{color:var(--teal);text-decoration:none}button:hover,a:hover{filter:brightness(.94)}button:disabled{opacity:.5;cursor:wait}button:focus-visible,a:focus-visible{outline:3px solid #4bbba6}svg{vertical-align:middle}
+aside{position:fixed;inset:0 auto 0 0;width:220px;background:#102e37;color:#c2d4d9;padding:25px 16px;display:flex;flex-direction:column;z-index:2}
+.brand{font-size:20px;letter-spacing:-.7px;font-weight:700;color:white;display:flex;gap:9px;align-items:center;padding:0 6px 32px}
+#new{background:#1ab499;color:white;border:0;font-weight:600;padding:12px;margin-bottom:22px}
+aside small{color:#89a6af;display:block;font-size:12px;margin:15px 14px 9px;letter-spacing:1px}
+aside button{display:flex;align-items:center;gap:12px;text-align:left;background:none;border:0;border-radius:8px;width:100%;padding:12px 15px;margin:3px 0}
+aside button.active,aside button:hover{background:#234851;color:white}aside button.active svg{color:#61e0bf}
+#history{overflow:auto;min-height:30px;flex:1}#history button{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:8px 14px}
+.bottom{border-top:1px solid #32505b;padding-top:12px;font-size:13px}.bottom span{color:#82daca}
+main{margin-left:220px}header{display:flex;align-items:center;gap:12px;padding:14px 32px;border-bottom:1px solid var(--line);background:white;color:var(--sub);font-size:13px}header b{color:#273f4d}header select{max-width:222px}header :nth-child(3){margin-left:auto}
+#workspace{max-width:1510px;margin:auto;padding:24px 32px 55px}h1,h2,h3,p{margin:0}h1{font-size:26px;font-weight:680;letter-spacing:-.6px}h2{font-size:17px;font-weight:640}h3{font-size:15px}small,.muted{color:var(--sub);font-size:12.5px}strong{font-weight:620}
+.row,.between,.actions{display:flex;align-items:center;gap:12px}.between{justify-content:space-between}.actions{flex-wrap:wrap;gap:8px}.primary{background:var(--teal);color:white;border-color:var(--teal);font-weight:600}.link{padding:0;border:none;background:transparent;font-weight:550;font-size:13px}
+#ask{display:flex;align-items:center;gap:12px;border-radius:12px;border:1px solid #b3d9d2;background:white;box-shadow:0 3px 11px #24364506;padding:9px 11px 9px 17px;margin:20px 0 10px}
+#ask:focus-within{border-color:#139784;box-shadow:0 0 0 3px #0b967b12}#q{flex:1;padding:6px 0;min-width:0;font-size:15px;outline:0;border:0}#ask button{padding:10px 18px}#shortcuts button,.seg button{border:none;background:transparent;font-size:13px;padding:4px 10px;color:#4c6572}#shortcuts button{background:#e9eff2;border-radius:6px}
+#shortcuts{margin-bottom:22px}#memory{margin-left:auto;font-size:12px;color:#127e71}.tag,.pill{font-size:12px;border-radius:5px;color:#087669;background:#e5f6f1;white-space:nowrap;padding:4px 8px;font-weight:550}.pill{background:#edf2fc;color:#4362ac}.warn{background:#fff4dd;color:#935814}
+.card,.metric{background:white;border:1px solid var(--line);border-radius:13px;padding:21px;min-width:0;box-shadow:0 2px 3px #1a385103}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:16px 0}
+.metric{position:relative;padding:17px 19px}.metric b{font-size:31px;line-height:1.5;display:block;letter-spacing:-1px}.metric i{position:absolute;right:16px;top:17px;display:grid;place-items:center;border-radius:10px;height:36px;width:36px;background:#e8f7f3;color:var(--teal)}.metric:nth-child(even) i{background:#edf2ff;color:#526dc1}
+.grid{display:grid;grid-template-columns:1.72fr 1fr;gap:16px;margin:16px 0}.stack{display:grid;gap:16px;margin-top:16px}.seg{display:flex;background:#f0f4f6;border-radius:8px;padding:3px}.seg button.on{background:white;box-shadow:0 1px 4px #17314c1a;color:var(--teal);font-weight:600;border-radius:6px}
+.chart{width:100%;height:225px;margin:8px 0 0}.chart g:hover rect{fill:#096f65}.chart g{cursor:pointer}.chart text{font-size:13px}
+.insight{background:#eff9f6;color:#205b55;font-size:13px;padding:12px 14px;border-radius:8px;display:flex;gap:8px;align-items:baseline}.bars{display:grid;gap:16px;margin:19px 0}.bar{display:grid;grid-template-columns:minmax(0,1fr) 1fr 32px;gap:12px;align-items:center;font-size:13px}.bar label{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}.bar b{text-align:right}.track{background:#eff3f6;border-radius:4px;height:9px;overflow:hidden}.track i{height:100%;display:block;background:#5b80d5;border-radius:4px}.donut{height:172px;aspect-ratio:1;border-radius:50%;padding:23px;margin:0 auto}.hole{height:100%;background:white;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-direction:column}.hole b{font-size:25px}.legend{display:grid;gap:12px;min-width:130px;flex:1}.legend i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:8px}.phaseBox{display:flex;align-items:center;gap:25px;min-height:233px;justify-content:center;flex-wrap:wrap;padding:20px 0}
+#result{min-height:300px}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-size:13px;text-align:left}th,td{padding:13px 11px;border-bottom:1px solid #e7edf0;vertical-align:top;overflow-wrap:anywhere}th{background:#f6f8fa;font-weight:500;color:var(--sub);white-space:nowrap}td small{display:block;margin-top:4px}tr:last-child td{border:0}.trial td:first-child{width:41%}.trial td:nth-child(3){width:19%}.trial td:nth-child(4){width:19%}
+.list{margin:14px 0}.entry{padding:16px 0;border-bottom:1px solid var(--line)}.entry:last-child{border:0}.entry p,.card p{line-height:1.8;margin:8px 0}.entry a{font-weight:560}
+#progress{margin:14px 0;background:#e1f4ee;color:#097463;border-radius:9px;padding:13px}#progress:empty{display:none}
+dialog{padding:24px;border:0;color:inherit;border-radius:15px;max-width:min(90vw,730px);max-height:85vh;width:100%;box-shadow:0 20px 70px #092c3540}dialog::backdrop{background:#0b283961;backdrop-filter:blur(2px)}pre{font-size:13px;background:#f0f5f7;padding:15px;overflow:auto;white-space:pre-wrap}#report{padding:30px;line-height:1.85}.callout{background:#f1f8f7;border-left:3px solid #0c9381;padding:16px;margin:18px 0}.check{display:block;margin:10px 0}.check input{accent-color:var(--teal)}.error{color:#ae4129}
+@media(max-width:1250px){aside{width:192px;padding:20px 10px}main{margin-left:192px}#workspace{padding:20px}.grid{grid-template-columns:1.5fr 1fr}.donut{height:134px;padding:17px}.metric i{display:none}.phaseBox{gap:12px}.legend{min-width:106px}}
+@media(max-width:1020px){.grid{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,1fr)}header{flex-wrap:wrap;padding:10px 16px}#memory{margin:0}}
+@media(max-width:780px){aside{display:block;position:static;width:auto;padding:10px}main{margin:0}.brand{padding:6px}#nav{display:flex;overflow:auto}aside button{white-space:nowrap;padding:9px;gap:6px}#new,aside small,#history,.bottom{display:none}.between{flex-wrap:wrap}header span{display:none}header select{max-width:155px}header{gap:6px}#workspace{padding:12px}h1{font-size:21px}.card,.metric{padding:13px}.metrics{gap:9px}.metric b{font-size:25px}.chart{height:auto}.trial{min-width:750px}#ask button{padding:8px}.scope{flex-wrap:wrap}.phaseBox{min-height:auto}}
+@media print{aside,header,#intro,#ask,#shortcuts,#progress,.actions:not(.scopeTitle),.noprint,dialog{display:none!important}main{margin:0}#workspace{padding:0}.card{break-inside:auto;box-shadow:none;border:0}.entry,.metric,tr{break-inside:avoid}body{background:white;color:#000}.grid{display:block}.metrics{grid-template-columns:repeat(4,1fr)}a{color:inherit}.card{padding:10px}*{print-color-adjust:exact}}
+.geokey{display:flex;align-items:center;gap:8px;font-size:13px;color:#546b7a;margin:12px 0}
+.geokey i,.groupRow i{display:block;width:11px;height:11px;border-radius:3px;background:#607fc5}.geokey i+i{background:#0e9584;margin-left:14px}
+.geoChart{display:flex;text-align:center;margin:32px 0 16px}.geoChart>div{flex:1;min-width:0}.geoChart section{height:142px;display:flex;gap:5%;align-items:end;justify-content:center;border-bottom:1px solid #d8e5ec;background:repeating-linear-gradient(0deg,transparent 0 34px,#eff3f5 34px 35px)}
+.geoChart button{position:relative;background:#607fc5;width:min(30%,46px);padding:0;border:0;border-radius:5px 5px 0 0}.geoChart button+button{background:#0e9584}.geoChart button:hover{filter:brightness(.85)}.geoChart b{position:absolute;top:-25px;left:0;width:100%}.geoChart strong{display:block;margin-top:7px}.geoChart small{font-size:12px}
+.composition{display:flex;height:16px;border-radius:6px;overflow:hidden;margin:24px 0 14px}.groupRow,.geoRank button{width:100%;border:0;display:flex;align-items:center;gap:10px;padding:12px 4px;text-align:left}.groupRow b{margin-left:auto}.groupRow:hover,.geoRank button:hover{background:#eff9f6}.geoPair{grid-template-columns:repeat(2,minmax(0,1fr))}.geoRank{margin:10px 0}.geoRank button{display:grid;grid-template-columns:1.55fr 1fr 28px;font-size:13px;padding:8px}.geoRank span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.geoRank .track i{background:#0e9584;display:block;height:8px}.geoRank b{text-align:right}
+@media(max-width:920px){.geoPair{grid-template-columns:1fr}.geoChart small{font-size:10px}#intro,.scope{flex-wrap:wrap}}
+[hidden]{display:none!important}#switcher{background:#edfaf6;border-color:#aedbd1;color:#096555;font-weight:600}header{flex-wrap:wrap}#identity{color:#a6c8cc;margin:0 0 12px;font-size:12px}#todo{margin-left:auto;color:#74ebcc}
+.tabs{margin:23px 0 12px}.tasks td{padding:20px 12px;vertical-align:middle}.tasks td:first-child{width:37%}.tasks button{white-space:nowrap}.work{border-top:3px solid #169581;margin:16px 0}.taskTitle{font-size:16px;color:#294857}.field{display:block;font-weight:600;margin:12px 0}.field textarea{font-weight:400;display:block;width:100%;height:72px;resize:vertical;margin-top:6px;padding:10px 12px;border-radius:8px}
+.reviewGrid{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center}.human,.feedback{background:#eff8f6;padding:13px 16px;border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere}.feedback{background:#fff5e5;color:#845216;margin:12px 0}.mark.returned{background:#fff0d7;color:#8c4c08}.mark.submitted{background:#edf2ff;color:#4264ae}.mark.draft{background:#edf2f5;color:#536773}
+#notice:not(:empty){padding:10px 0;font-weight:600;color:#097261}#events{margin-top:16px;border-top:1px solid var(--line);padding-top:12px;overflow-wrap:anywhere}summary{cursor:pointer;color:#246a65}.scopeBar{width:100%;text-align:left;padding:12px 16px;background:#fff;border-radius:10px;margin-bottom:14px}.scopeBar span{float:right;color:var(--teal)}#revision button{float:right;padding:1px 9px}#delta table{margin-bottom:14px}#delta td,#delta th{padding:8px 12px}
+@media(max-width:980px){.reviewGrid{grid-template-columns:1fr}header :nth-child(3){margin-left:0}}
+ .briefing{margin:16px 0;padding:17px 22px;background:linear-gradient(110deg,#e5f6f1,#f7fcfb);border:1px solid #c5e6dd;border-radius:14px;color:#183e49}.briefing>div:not(.between){display:grid;grid-template-columns:110px 1fr;gap:10px;margin-top:9px;line-height:1.6;font-size:14px}.briefing strong{color:#087467}.steps{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none;counter-reset:p}.steps li{padding:9px 12px;border:1px solid #d7e4eb;border-radius:8px;counter-increment:p}.steps li:before{content:counter(p,decimal-leading-zero) '　';color:#008579;font-weight:600}.paper{break-inside:avoid;overflow-wrap:anywhere}.paper blockquote{margin:10px 0;padding:10px 16px;border-left:3px solid #199785;background:#f3f9fa;font-size:14px;line-height:1.6}
+@media print{.briefing{margin:4px 0;padding:6px;break-inside:avoid}.briefing>div:not(.between){font-size:10px;margin:1px}.paper blockquote{font-size:10px;padding:4px;margin:4px}.paper{font-size:11px}.paper small{font-size:10px}}
+@media print{.ir{font-size:12px}.ir .metrics{display:grid;grid-template-columns:repeat(2,1fr)}.ir .metric{padding:10px}.ir td,.ir th{padding:5px;white-space:normal}.ir button{display:none}.ir .entry{padding:10px 0}.ir a{color:#156a64}}
+@media screen{.irPrint{display:none}#nav button{padding-block:9px}.ir .entry{padding:16px 0}.ir h3{margin-top:24px}.ir .feedback{padding:16px}.ir a{display:inline-block}}
+#report{max-width:1030px;margin:auto;padding:clamp(18px,4vw,58px);color:#19384a;line-height:1.72;font-size:15px;overflow-wrap:anywhere;scroll-margin-top:82px;font-variant-numeric:tabular-nums}
+#report .mast,#report h2{display:flex;align-items:center;gap:12px}
+#report #review{scroll-margin-top:140px}
+#report .mast{justify-content:space-between;color:#076f63;letter-spacing:1px;border-bottom:3px solid;padding-bottom:10px;font-size:13px}
+#report h1{margin:18px 0 4px;font-size:clamp(22px,2.1vw,32px);line-height:1.4}
+#report .byline,#report small{color:#536a79;font-size:13px;line-height:1.6}
+#report .facts{display:grid;grid-template-columns:repeat(4,1fr);background:#edf7f5;margin:22px 0;padding:16px 0;color:#436359;font-size:13px}
+#report .facts div{padding-left:20px;border-left:1px solid #c1dfda}
+#report .facts div:first-child{border:none}
+#report .facts strong{display:block;color:#096d62;font-size:23px;line-height:1.45}
+#report .contents{display:grid;grid-template-columns:auto repeat(2,1fr);gap:5px 22px;font-size:14px}
+#report .contents b{grid-row:span 5;letter-spacing:3px;padding-right:8px}
+#report .contents a{color:#27465a;text-decoration:none}
+#report a:hover{text-decoration:underline}
+#report em{font-style:normal;color:#078373;font-weight:650}
+#report .contents em{margin-right:12px}
+#report .chapter{scroll-margin-top:85px;margin:34px 0}
+#report .chapter>h2{font-size:20px;border-bottom:1px solid #b1cdc9;padding-bottom:7px;margin-bottom:14px;break-after:avoid}
+#report h2 a{font-weight:400;font-size:12px;margin-left:auto}
+#report .takeaways>div{display:grid;grid-template-columns:5em 1fr;gap:12px;margin:10px 0;break-inside:avoid}
+#report .takeaways b{color:#06766a}
+#report .annualBars{table-layout:fixed}
+#report .annualBars th:first-child{width:16%}
+#report .spark{display:flex;align-items:center;gap:10px;justify-content:space-between}
+#report .spark span{width:77%;background:#edf2f5}
+#report .spark i{display:block;height:9px;background:#119885}
+#report .papers i{background:#5779ad}
+#report .pair{display:grid;grid-template-columns:2fr 3fr;gap:24px}
+#report .pair>div{min-width:0}
+#report .card{border:0;padding:0;margin:0;box-shadow:none}
+#report .chapter p,#report table{margin:10px 0;break-inside:avoid}
+#report table{break-before:avoid}
+#report .chapter .scroll{overflow-x:auto}
+#report .chapter .scroll table{margin:0}
+#report .chapter .scroll{margin:10px 0}
+#report th,#report td{white-space:normal;padding:8px;line-height:1.5}
+#report th{background:#eaf2f4;color:#254757}
+#report .pair td:not(:first-child),#report .pair th:not(:first-child){text-align:right;white-space:nowrap}
+#report .references{counter-reset:ref}
+#report .paper{counter-increment:ref;position:relative;padding-left:34px}
+#report .paper:before{content:counter(ref,decimal-leading-zero);position:absolute;left:0;color:#047969;font-weight:600}
+#report h3{break-after:avoid}
+#report .ir .metrics{grid-template-columns:repeat(4,1fr);gap:0;background:#edf7f5}
+#report .ir .metric{background:none;box-shadow:none;border:0;padding:12px}
+#report .question{color:#385d6b;margin:12px 0}
+#report .ir .metric i{display:none}
+#report .ir .metric b{font-size:21px}
+@media screen and (max-width:900px){
+ #report .pair,#report .contents{grid-template-columns:1fr}
+ #report .facts,#report .ir .metrics{grid-template-columns:1fr 1fr}
+ #report .contents b{grid-row:auto}
+ #report .facts div{padding:6px 14px}
+ #report .scroll table{min-width:580px}
+ #report .chapter>h2{font-size:17px}
+ #report .mast{letter-spacing:0}
+}
+@page{size:A4;margin:17mm 16mm 16mm;
+ @top-left{content:"PharmaInsight    /    研发情报";font:10px sans-serif;color:#44726f}
+ @bottom-right{content:counter(page) "   /   " counter(pages);font:11px sans-serif;color:#41716b}}
+@media print{
+ #scopeBar,#revision,.noprint{display:none!important}
+ .scroll,#report .chapter .scroll{overflow:visible}
+ #report{padding:0;font-size:13px;line-height:1.65}
+ #report .chapter{margin:22px 0}
+ #report .takeaways{break-inside:avoid}
+ #report .newSheet{break-before:page;margin-top:0}
+ #report .chapter>h2{font-size:18px;margin-bottom:10px}
+ #report h1{font-size:26px}
+ #report .byline,#report small{font-size:11.5px}
+ #report .contents,#report table{font-size:12px}
+ #report .contents b{grid-row:span 5}
+ #report th,#report td{padding:6px 7px}
+ #report .ir .metric{padding:8px}
+ #report .ir .metric b{margin:2px 0}
+ #report .ir .entry,#report .irPrint p{padding:4px 0;margin:0;break-inside:avoid}
+ #report .irPrint p{font-size:11px}
+ #report .ir h3{margin:12px 0 4px;font-size:14px}
+ #report .ir p{margin:5px 0}
+ #report .references .paper{font-size:11.5px;line-height:1.32;padding:5px 0 5px 26px}
+ #report .paper blockquote{font-size:11px;line-height:1.32;padding:3px 8px;margin:3px 0}
+ #report .paper small,#report .paper .tag{font-size:10px}
+ #report #events p{margin:6px 0;font-size:12px}
+ #report #events small{display:block}
+ #report #events summary{list-style:none;font-weight:600}
+ #report #review .human,#report #delta .feedback{display:none}
+ #report #events p{display:grid;grid-template-columns:180px 72px 1fr;gap:10px;border-bottom:1px solid #e2ecea;padding:7px 0}
+ #report #events small{max-width:174px}
+ #report #events small span{display:block}
+ #report #review table th:not(:first-child),#report #review table td:not(:first-child){white-space:nowrap}
+ #report .chapter h3{margin-top:16px}
+ #report .ir .feedback{margin:8px 0;padding:10px}
+ #report .references .paper:not(:has(blockquote)){padding-block:4px}
+ #report .references .paper .tag{padding:1px 4px}
+ #report .link{padding:0;font-size:inherit}
+}
+.drugRow{display:grid;grid-template-columns:100px 56px 1fr auto;align-items:baseline;gap:10px;padding:12px 0;border-top:1px solid var(--line);break-inside:avoid}
+.drugRow span{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px}
+.drugRow strong{color:var(--teal)}
+.drugEvidence h3{margin:20px 0 10px}
+@media screen{
+ #report .contents a{padding:4px 6px;border-radius:5px}
+ #report .contents a:hover,#report .contents a:focus-visible{background:#edf7f5;color:var(--teal);text-decoration:none}
+ #report .contents b{grid-row:span 5;letter-spacing:1px}
+ #report .facts div{padding:0 12px}
+ #report .question b{color:#086f65}
+ #report .chapter:target>h2{border-color:#078373}
+ #report .facts{border-radius:8px}
+ #report .mast a{letter-spacing:0}
+ #report .chapterList{min-width:0}
+}
+@media screen and (min-width:1280px){
+ #report{max-width:1280px;padding:32px 40px}
+ #report .readingLayout{display:grid;grid-template-columns:minmax(0,1fr) 235px;gap:36px;align-items:start}
+ #report .contents{position:sticky;top:88px;grid-area:1/2;display:flex;flex-direction:column;gap:4px;padding:4px 0 6px 15px;border-left:1px solid var(--line);font-size:13px;max-height:calc(100vh - 110px);overflow:auto}
+ #report .contents b{padding:0 6px 6px;font-size:15px}
+ #report .contents em{margin-right:9px}
+ #report .chapterList{grid-area:1/1}
+ #report .chapter:first-child{margin-top:0}
+ #report .chapter>h2 a{display:none}
+ #report .facts div{padding-left:24px}
+ #report .ir .metrics{grid-template-columns:repeat(2,1fr)}
+ #report .reviewGrid{grid-template-columns:1fr}
+}
+@media screen and (max-width:900px){
+ #report .contents b{grid-row:auto}
+ .drugRow{grid-template-columns:1fr auto auto}
+ .drugRow span{grid-column:1/-1;grid-row:2}
+ .drugRow button{grid-column:3;grid-row:1}
+ #report .mast{flex-wrap:wrap}
+ #report .facts div{padding:6px 10px}
+ #report .facts div:nth-child(3){border-left:0}
+ #report .reviewGrid{grid-template-columns:1fr}
+}
+@media print{
+ #report .drugRow{display:block;padding:4px 0;border:0;font-size:12px}
+ #report .drugRow strong{margin:0 10px}
+ #report .drugRow span{display:inline;font-size:11px}
+ #report .drugRow span a{white-space:nowrap;margin-right:6px}
+}
+.trial .drugMatch{color:var(--teal)}
+.trial details{margin-top:5px}
+.trial summary{font-size:12px;color:var(--teal)}
+.trial .pill{white-space:nowrap}
+@media screen and (max-width:900px){
+ #rows .trial{min-width:800px}
+ #search{min-width:0;max-width:100%}
+}
+</style></head><body>
+<aside><div class="brand"><svg width="32" height="32" viewBox="0 0 32 32"><g fill="none" stroke-width="3.5" stroke-linecap="round"><path stroke="#42dab8" d="M4 25V13m8 12V6m8 19v-8m8 8V12"/><path stroke="white" d="M3 18L12 11L20 13L28 4"/></g></svg>PharmaInsight</div>
+<button id="new">＋　新建调研</button><button id="inbox" onclick="historyList().then(()=>board(role==='lead'?'submitted':'all'))">任务中心 <b id="todo">0</b></button><button id="archive" onclick="historyList().then(()=>board('archived'))">正式报告库</button><small>研究空间</small><nav id="nav"></nav><small>近期调研</small><div id="history"></div><div class="bottom"><div id="identity"></div><button id="clear">清除研究记忆</button><span id="origin">●　公开数据快照</span><div id="date"></div></div></aside>
+<main><header><span>研发情报</span><b id="crumb">/　趋势总览</b><span id="engine">计算引擎</span><select id="providerSelect" aria-label="模型"></select><button id="trace">执行轨迹</button><button id="print" onclick="printReport()">导出 PDF</button><select id="switcher" aria-label="切换演示角色"><option value="analyst">林晓 · 研发情报分析师</option><option value="lead">周宁 · 研发战略负责人</option></select></header>
+<div id="workspace"><div id="revision" hidden></div><div class="between" id="intro"><div><h1>研发战略调研工作台</h1><div class="muted">临床登记与科研文献　/　企业研发投入与商业授权</div></div><div class="row scope"><select id="disease" aria-label="疾病"><option>非小细胞肺癌</option><option>肺癌</option><option>乳腺癌</option><option>结直肠癌</option><option>胃癌</option><option>黑色素瘤</option></select><select id="topic" aria-label="靶点"><option>HER2</option><option>EGFR</option><option>KRAS</option><option>ALK</option><option>ROS1</option><option>BRAF</option><option>MET</option><option>RET</option><option>PD-L1</option><option>FGFR2</option><option>PIK3CA</option><option>BRCA1</option><option>BRCA2</option><option>NTRK</option><option>CLDN18.2</option></select><select id="years" aria-label="时间"><option value="5">2021 – 2025</option><option value="4">2022 – 2025</option><option value="3">2023 – 2025</option><option value="2">2024 – 2025</option><option value="1">2025</option></select><button id="apply">分析</button></div></div>
+<form id="ask"><span style="color:#078875;font-size:20px">✧</span><input id="q" aria-label="调研问题" placeholder="输入研发调研任务，例如「分析近三年 HER2 的研发趋势和主要申办方」" required autocomplete="off"><button id="run" class="primary">生成计划　↗</button></form>
+<div class="actions" id="shortcuts"><button>HER2 突变近三年趋势</button><button>EGFR 近五年申办方</button><button>KRAS 排除 III 期</button><button>对比 HER2 与 EGFR</button><button>联网对比 KRAS 近三年全球与中国参与、文献摘要、竞争格局和授权交易</button><span id="memory"></span></div>
+<div id="progress"></div><div id="scopeBar"></div><div id="result" aria-live="polite"></div></div></main>
+<dialog id="modal"><div class="between"><h2 id="mt"></h2><button onclick="this.closest('dialog').close()">关闭 ×</button></div><div id="mb"></div></dialog>
+<script>
+const $=id=>document.getElementById(id), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+const titles=['趋势总览','临床试验明细','文献与来源','调研报告','评测中心','全球与中国','任务中心','企业研发投入','授权交易核查']
+const icons=['M3 18V6M3 18H21M6 13L11 8L15 11L21 4','M4 6H19M4 12H14M4 18H10','M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20','M6 3H15L20 8V21H5V3ZM15 3V9H20M9 13H16M9 17H14','M3 12L8 17L21 4M4 5V20H20','M8 21H4V13H8ZM14 21H10V3H14ZM20 21H16V8H20Z','M3 21H21M5 21V8L12 3L19 8V21M9 11H15M9 15H15','M3 21H21M5 21V3H15V21M15 9H20V21M8 7H12M8 11H12M8 15H12','M5 3H15L19 7V21H5ZM14 3V8H19M8 14L11 17L16 11']
+const icon=i=>`<svg width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="${icons[i]||icons[i===7?6:3]}"/></svg>`
+const uid=()=>Array.from(crypto.getRandomValues(new Uint32Array(4))).join('-')
+const owner=localStorage.insightOwner ||= uid()
+let session=sessionStorage.insightSession ||= uid(),state,r,view=0,measure='trials',busy=false,filter='',page=0
+const fmt=n=>n.toLocaleString('en-US'), phases={'1':'I','2':'II','3':'III','4':'IV','1/2':'I/II','2/3':'II/III',NA:'未标注',EARLY_1:'早期 I'}
+const colors=['#078f80','#5681d6','#e9aa50','#84cabb','#956aca','#dc827e','#7395a2','#7786ad']
+
+const nodes={guardrail_and_intent:'范围识别',think_and_plan:'调研规划',researcher_agent:'公开数据检索与统计',reflection_agent:'合计检查',writer_agent:'生成研究假设',citation_and_hitl:'引用与复核',refusal_handler:'证据不足'}
+const links=(url,text)=>`<a href="${esc(url)}" target="_blank" rel="noopener">${esc(text)} ↗</a>`
+async function api(path,data){
+ const resp=await fetch('/api/'+path,{method:data?'POST':'GET',headers:{'Content-Type':'application/json','X-Demo-Session':token},body:data?JSON.stringify(data):undefined})
+ const result=await resp.json();if(!resp.ok)throw Error(result.error);return result
+}
+function show(title,body){$('mt').textContent=title;$('mb').innerHTML=body;$('modal').showModal();$('modal').scrollTop=0}
+function metric(label,value,sub,i){return `<div class="metric"><small>${label}</small><i>${icon(i)}</i><b>${value}</b><small>${sub}</small></div>`}
+function primaryNav(){
+ if(r.china_ids){geoSelection={ids:new Set(r.china_ids),label:'中国参与'};view=1;return}
+ if(r.scope.regional)view=5
+ if(!r.comparison && /技术路线|对比药物|对比管线|ADC|TKI/i.test(state.query))view=1
+ if(/查看文献|文献清单|论文清单/.test(state.query))view=2
+}
+function nav(){
+ $('nav').innerHTML=[0,5,1,2,3,4,...(r?.business?[7]:[]),...(r?.business?.deal?[8]:[])].map(i=>`<button class="${i===view?'active':''}" onclick="switchView(${i})">${icon(i)}${titles[i]}</button>`).join('')
+ $('crumb').textContent='/　'+titles[view]
+}
+function comparison(){
+ if(!r.comparison)return ''
+ return `<article class="card list"><h2>靶点对照 · 首次公开试验数</h2><div class="scroll"><table class="list"><tr><th>研究主题</th>${r.annual.map(a=>'<th>'+a.year+'</th>').join('')}<th>合计</th><th>中国参与</th></tr>${r.comparison.map(d=>`<tr><td>${links(d.url,d.target)}</td>${d.annual.map(y=>'<td>'+y.trials+'</td>').join('')}<td><b>${d.n}</b></td><td>${d.china??"—"}</td></tr>`).join('')}</table></div><small>同一试验可能出现在多个主题，不能相加。下方聚焦首个靶点 ${r.scope.target}。</small></article>`
+}
+function heading(){
+ const x=r.scope
+ return `<div class="between"><div class="actions scopeTitle"><h2>${x.target}${x.mutation?' 突变':''} · ${esc(r.disease_label||'非小细胞肺癌')}</h2><span class="tag">${r.source==='live'?'联网检索':'本地快照'}</span><span class="tag">${esc(yearsOf(x))}</span><span class="pill">${esc(pills(x))}</span>${state.memory.recalled?'<span class="tag">沿用上轮范围</span>':''}</div><button class="link noprint" onclick="method()">统计口径 ⓘ</button></div>`
+}
+function method(){show('统计口径与数据边界',`<div class="entry">数据获取时间（UTC）　${esc(r.fetched.slice(0,19).replace("T"," "))}</div><p>从 ClinicalTrials.gov 检索 ${esc(r.scope.disease||"NSCLC")} 干预性试验，按首次公开年份统计。中国参与按研究地点 China 精确匹配，其他标签不合并，参与不明也计入全球分母。对标题或疾病字段二次核对靶点词，包含多瘤种和健康参与者辅助研究，按 NCT 去重。突变模式仅保留邻近突变关键词的记录。${links(r.registry,'查看原始查询')}</p><p>含任一指定期别即可纳入，排除项优先。严格模式剔除混合分期，早期 I 期随 I 期筛选。每条记录仅计一次。I/II、II/III 保留原始组合。申办方按登记名称精确分组，包含医院和高校。试验数不代表独立药物数或市场份额。</p><p>Europe PMC 限 MED 来源，按发表年份与题名或摘要中的靶点词、${esc(r.scope.disease||"NSCLC")} 统计。文献不随试验分期或突变条件变化，不能视作试验配对论文。</p><p>“近三年”指2023–2025 年。登记状态取自快照时点，非历史状态。数据不用于诊疗、投资或直接立项决定。</p>`)}
+function chart(){
+ const a=r.annual, vals=a.map(y=>y[measure]), max=Math.ceil(Math.max(...vals)/4)*4||4
+ const x=i=>42+(i+.5)*550/a.length,y=v=>185-v*148/max,w=Math.min(66,250/a.length)
+ return `<svg class="chart" viewBox="0 0 610 225" role="img" aria-label="年度趋势"><defs><linearGradient id="col" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#079786"/><stop offset="1" stop-color="#55bdad"/></linearGradient></defs>
+ ${[0,1,2,3,4].map(i=>`<path d="M42 ${y(i*max/4)}H592" stroke="#dce7ea" stroke-dasharray="4 4"/><text x="32" text-anchor="end" y="${y(i*max/4)+4}" fill="#758793">${i*max/4}</text>`).join('')}
+ ${a.map((d,i)=>`<g onclick="yearDetail(${i})"><title>${d.year} · ${vals[i]}，点击查看来源</title><rect x="${x(i)-w/2}" width="${w}" y="${y(vals[i])}" height="${Math.max(1,185-y(vals[i]))}" rx="6" fill="${measure==='papers'?'#658dde':'url(#col)'}"/><text x="${x(i)}" y="${y(vals[i])-10}" text-anchor="middle" font-weight="650" fill="#173948">${fmt(vals[i])}</text><text x="${x(i)}" y="211" text-anchor="middle" fill="#536978">${d.year}</text></g>`).join('')}</svg>`
+}
+function yearDetail(i){
+ if(measure==='papers')return window.open(r.literature[i],'_blank','noopener')
+ filter=String(r.annual[i].year);switchView(1,true)
+}
+function donut(){
+ let pos=0,gradient=r.stages.map((s,i)=>{let lo=pos;pos+=s.n/r.total.trials*100;return colors[i]+' '+lo+'% '+pos+'%'}).join(',')
+ return `<div class="phaseBox"><div class="donut" style="background:conic-gradient(${gradient})"><div class="hole"><b>${r.total.trials}</b><small>项试验</small></div></div><div class="legend">${r.stages.map((s,i)=>`<div class="between"><span><i style="background:${colors[i]}"></i>${phases[s.phase]}</span><strong>${s.n} <small> · ${Math.round(s.n/r.total.trials*100)}%</small></strong></div>`).join('')}</div></div>`
+}
+function bars(){
+ return `<div class="bars">${r.sponsors.slice(0,5).map((s,i)=>`<div class="bar" style="cursor:pointer" onclick="pickSponsor(${i})"><label title="${esc(s.sponsor)}">${esc(s.sponsor)}</label><div class="track"><i style="width:${100*s.n/r.sponsors[0].n}%"></i></div><b>${s.n}</b></div>`).join('')}</div>`
+}
+function pickSponsor(i){filter=r.sponsors[i].sponsor;switchView(1,true)}
+function overview(){
+ const t=r.total,a=r.annual.at(-1),delta=a.delta
+ return comparison()+heading()+`<div class="metrics">${metric('新公开的临床试验',fmt(t.trials),'按试验登记号去重',5)}${metric('牵头申办方',fmt(t.sponsors),'含企业与研究机构',6)}${metric('相关文献',fmt(t.papers),'同期发表，不限分期与突变',2)}${metric(a.year+' 年首次公开',a.trials,delta==null?'单年视图':('较前一观测年 '+(delta>0?'+':'')+delta+' 项'),0)}</div>
+ ${insightPanel()}<div class="grid"><article class="card"><div class="between"><h2>年度研发活动</h2><div class="seg">${['trials','papers'].map((k,i)=>`<button class="${measure===k?'on':''}" onclick="measure='${k}';render()">${i?'文献发表':'试验登记'}</button>`).join('')}</div></div>
+ ${chart()}<div class="insight"><b>↗</b>${measure==='trials'?esc(r.findings[0]):'按发表年份统计，点击柱形查看 Europe PMC 年度检索。'}</div></article>
+ <article class="card"><div class="between"><h2>临床阶段分布</h2><button class="link" onclick="sql(1)">查看计算依据 ↗</button></div>${donut()}<small>混合分期单独统计，按 NCT 去重。</small></article></div>
+ <div class="grid"><article class="card"><div class="between"><h2>主要申办方</h2><button class="link" onclick="switchView(1)">查看临床试验明细 →</button></div>${bars()}<small>按试验项数排序，同数按名称排序。点击机构名称查看相关试验。</small></article>
+ <article class="card"><div class="between"><h2>✧　待验证的研究假设</h2><span class="tag">${state.llm_mode_used==='mock'?'规则摘要':esc(state.llm_mode_used.split(':')[0])}</span></div><p>${cite(r.hypothesis)}</p><button class="link" onclick="switchView(3)">打开调研报告 →</button></article></div>`
+}
+function cite(t){return esc(t).replace(/\[SQL-([1-5])\]/g,(_,n)=>`<button class="link" onclick="sql(${n-1})">[SQL-${n}]</button>`)}
+function sql(i){const s=state.sql_results[i];show(s.description,`<pre>${esc(s.sql)}</pre><div class="scroll"><table><tr>${s.columns.map(c=>'<th>'+esc(c)+'</th>').join('')}</tr>${s.rows.map(v=>'<tr>'+s.columns.map(c=>'<td>'+esc(v[c]??'—')+'</td>').join('')+'</tr>').join('')}</table></div>`)}
+function assets(){
+ return r.scope.target==="HER2"&&r.assets.length?`<article class="card"><div class="between"><h2>重点药物与相关试验</h2><small>点击药名查看相关试验</small></div><table class="list"><tr><th>药物名称</th><th>技术路线</th><th>登记分期</th><th>相关试验</th><th>分类依据</th></tr>${r.assets.map((a,i)=>`<tr><td><button class="link" onclick="pickAsset(${i})">${esc(a.name)}</button></td><td><span class="pill">${a.kind}</span></td><td>${[...new Set(r.trials.filter(t=>a.ids.includes(t.nct)).map(t=>phases[t.phase]))].sort().join(' · ')}</td><td>${a.ids.length}</td><td>${links(a.url,'FDA 标签')}</td></tr>`).join('')}</table><small>可能含健康参与者的辅助研究。药物可能出现在联合方案或对照组。仅匹配预选名称和别名，未覆盖全部在研药物，不能据此推算各技术路线的占比。</small></article>`:''
+}
+function pickAsset(i,business=false){
+ const drug=(business?r.business.assets:r.assets)[i]
+ if(view!==1)switchView(1)
+ if(view!==1)return
+ geoSelection=null
+ filter=drug.ids.join('|')||'|'
+ $('search').value=drug.name
+ page=0;table()
+}
+const groupNames={china_only:'仅列中国',joint:'中国及其他地区',outside:'仅列其他地区',unknown:'参与情况不明',partial_china:'中国参与 · 其他待核'}
+const pctGeo=d=>d.share_pct==null?'—':d.share_pct.toFixed(1)+'%'
+const geoNote='全球总数包含中国参与。按登记地点 China 识别，每项试验只计一次。地点不代表企业归属或实际入组。'
+function geoChart(g){
+ const max=Math.max(...g.annual.map(x=>x.total),1)
+ return `<div class="geokey"><i></i>全球登记<i></i>中国参与</div><div class="geoChart">${g.annual.map(d=>`<div><section>${['total','china'].map((k,i)=>`<button title="查看 ${d.year} 年登记" onclick="geoOpen('${k}',${d.year})" style="height:${Math.max(1,100*d[k]/max)}%"><b>${d[k]}</b></button>`).join('')}</section><strong>${d.year}</strong><small>占比 ${pctGeo(d)}</small></div>`).join('')}</div>`
+}
+function geoRank(label,key,note){
+ return `<article class="card"><h2>${label}</h2><div class="geoRank">${r.regions[key].slice(0,5).map(([name,n],i)=>`<button onclick="geoOpen('${key}',${i})"><span>${esc(name)}</span><div class="track"><i style="width:${100*n/r.regions[key][0][1]}%"></i></div><b>${n}</b></button>`).join('')||'没有可列出的记录'}</div><small>${note}</small></article>`
+}
+function geoTable(g){
+ return `<div class="scroll"><table><tr><th>首次公开</th><th>全球登记</th><th>中国参与</th><th>占全球</th><th>其中中外均设点</th><th>仅其他地区</th><th>参与不明</th></tr>${[...g.annual,g].map(d=>`<tr><td>${d.year||'合计'}</td><td>${d.total}</td><td>${d.china}</td><td>${pctGeo(d)}</td><td>${d.joint}</td><td>${d.outside}</td><td>${d.unknown}</td></tr>`).join('')}</table></div>`
+}
+function regional(){
+ const g=r.regions
+ if(!g)return heading()+'请重新调研以获取地点。'
+ const groups=Object.entries(groupNames).filter(([k])=>k!=='partial_china'||g[k])
+ const palette=['#0e9584','#64cabc','#607fc5','#b7c6cf','#f1ba65']
+ return comparison()+heading()+`<div class="metrics">${metric('全球登记',g.total,'首次公开 · 去重 NCT',0)}${metric('中国参与',g.china,'占全球登记 '+pctGeo(g),6)}${metric('中外共同参与',g.joint,'中国及其他地区均有地点',5)}${metric('参与情况不明',g.unknown,'地点缺失或不完整',2)}</div>
+ ${insightPanel()}<div class="grid" id="geoMain"><article class="card"><div class="between"><h2>全球与中国参与趋势</h2><small>按首次公开年份 · 项</small></div>${geoChart(g)}
+ <div class="insight">${geoNote}</div></article>
+ <article class="card"><div class="between"><h2>登记地点构成</h2><button class="link" onclick="geoOpen('china')">中国参与明细 →</button></div>
+ <div class="composition">${groups.map(([k],i)=>`<i style="background:${palette[i]};width:${100*g[k]/g.total}%"></i>`).join('')}</div>
+ ${groups.map(([k,v],i)=>`<button class="groupRow" id="row-${k}" onclick="geoOpen('${k}')"><i style="background:${palette[i]}"></i>${v}<b>${g[k]}</b> ↗</button>`).join('')}
+ <small>按地点原始标签分组，点击查看对应 NCT。</small></article></div>
+ <div class="grid geoPair" id="localRanks">${geoRank('中国城市 · 涉及试验数','cities','同一试验可涉及多座城市，城市按登记原文统计。')}${geoRank('中国参与项目 · 牵头机构','sponsors','按申办方原名分组，含企业和学术机构。')}</div>
+ <article class="card" id="geoAnnual"><div class="between"><h2>年度对照</h2>${links(r.registry,'ClinicalTrials.gov 原始查询')}</div>${geoTable(g)}</article>
+ <article class="card list"><h2>各期试验的中国参与情况</h2><table><tr><th>分期</th><th>全球登记</th><th>中国参与</th><th>占比</th></tr>${r.stages.map(d=>`<tr><td>${phases[d.phase]}</td><td>${d.n}</td><td>${g.phases[d.phase]||0}</td><td>${((g.phases[d.phase]||0)*100/d.n).toFixed(1)}%</td></tr>`).join('')}</table></article>`
+}
+let geoSelection=null
+function geoOpen(kind,i){
+ if(busy)return
+ const item=['cities','sponsors'].includes(kind)?r.regions[kind][i][0]:null
+ const rows=r.trials.filter(t=>{
+ const cn=t.countries.includes('China')
+ if(kind==='cities')return t.china_cities.includes(item)
+ if(kind==='sponsors')return cn&&t.sponsor===item
+ return (!i||t.posted.startsWith(String(i)))&&(kind==='total'||(kind==='china'?cn:t.group===kind))
+ })
+ geoSelection={ids:new Set(rows.map(t=>t.nct)),label:item||(i?i+' 年 · ':'')+(groupNames[kind]||(kind==='total'?'全球登记':'中国参与'))}
+ filter='';switchView(1,true)
+}
+function clearGeo(){geoSelection=null;filter='';page=0;render()}
+
+function pipeline(){
+ return heading()+`<div class="stack">${geoSelection?'<div class="between"><button onclick="switchView(5)">← 全球与中国</button><strong>'+esc(geoSelection.label)+'</strong><button onclick="clearGeo()">清除地点筛选</button></div>':assets()}<section class="card"><div class="between"><h2>临床试验明细　<small id="count"></small></h2><div class="actions"><input id="search" placeholder="药名、机构、年份、城市或试验编号" value="${esc(filter)}" oninput="filter=this.value;page=0;table()"><button onclick="filter='';page=0;$('search').value='';table()">清空搜索</button><button class="primary" onclick="csv()">导出 CSV</button></div></div><article hidden id="siteDetail" class="card list" style="background:#f1faf9"></article><div id="rows"></div></section></div>`
+}
+function filtered(){
+ const term=filter.trim().toLowerCase()
+ return r.trials.filter(t=>!geoSelection||geoSelection.ids.has(t.nct)).filter(t=>term.includes('|')?term.split('|').includes(t.nct.toLowerCase()):[t.nct,t.posted,t.title,t.sponsor,...(t.china_cities||[]),...t.interventions].join(' ').toLowerCase().includes(term))
+}
+function siteDetail(i){
+ const t=r.trials[i]
+ const element=$('siteDetail')
+ element.hidden=false
+ element.innerHTML=`<div class="between"><h2>${links('https://clinicaltrials.gov/study/'+t.nct,t.nct)} · 登记地点</h2><button onclick="$('siteDetail').hidden=true">收起</button></div><p>${esc(t.title)}</p>
+ <p><b>国家和地区（${t.countries.length}）</b>　${esc(t.countries.join(' · ')||'未提供')}</p><p><b>中国城市（${t.china_cities.length}）</b>　${esc(t.china_cities.join(' · ')||'未列出')}</p><small>各地点按登记原文去重，具体状态以原始登记为准。</small>`
+ element.scrollIntoView({behavior:'smooth',block:'center'})
+}
+const trialStatus={
+ RECRUITING:'正在招募',NOT_YET_RECRUITING:'尚未招募',ACTIVE_NOT_RECRUITING:'进行中，已停止招募',
+ ENROLLING_BY_INVITATION:'仅限受邀参加',COMPLETED:'已完成',TERMINATED:'已终止',
+ SUSPENDED:'已暂停',WITHDRAWN:'已撤回',UNKNOWN:'状态不明'
+}
+function interventionList(items,term){
+ if(!items.length)return '未列出'
+ const matches=v=>term&&v.toLowerCase().includes(term)
+ const first=[],rest=[]
+ for(const item of items)(matches(item)?first:rest).push(item)
+ const labels=[...first,...rest].map(v=>matches(v)?`<strong class="drugMatch">${esc(v)}</strong>`:esc(v))
+ const visible=labels.slice(0,2).join(' · ')
+ if(labels.length<=2)return visible
+ return visible+`<details><summary>其他 ${labels.length-2} 项干预</summary>${labels.slice(2).join(' · ')}</details>`
+}
+function table(){
+ $('siteDetail').hidden=true
+ const term=$('search').value.trim().toLowerCase()
+ const rows=filtered();$('count').textContent=rows.length+' 项'
+ $('rows').innerHTML=`<div class="scroll"><table class="trial list"><tr><th>试验名称 / 首次公开</th><th>分期</th><th>牵头申办方</th><th>药物或其他干预</th><th>研究地点 / 登记状态</th></tr>
+ ${rows.slice(page*8,page*8+8).map(t=>`<tr><td>${esc(t.title)}<small>${links('https://clinicaltrials.gov/study/'+t.nct,t.nct)}　${t.posted}</small></td><td><span class="pill">${phases[t.phase]}</span></td><td>${esc(t.sponsor)}</td><td>${interventionList(t.interventions,term)}</td><td><button class="link" onclick="siteDetail(${r.trials.indexOf(t)})">${groupNames[t.group]||'—'} ↗</button><small>${esc((t.china_cities||[]).slice(0,3).join(' · '))}</small><small title="${esc(t.status)}">${esc(trialStatus[t.status]||t.status.replaceAll('_',' '))}</small></td></tr>`).join('')||'<tr><td colspan="5">没有符合条件的试验，请更换关键词或清空搜索。</td></tr>'}</table></div>
+ <div class="between"><button onclick="page--;table()" ${page?'':'disabled'}>上一页</button><small>${page+1} / ${Math.max(1,Math.ceil(rows.length/8))}</small><button onclick="page++;table()" ${(page+1)*8>=rows.length?'disabled':''}>下一页</button></div>`
+}
+function csv(){
+ const rows=[['NCT','首次公开','分期','申办方','标题','干预','状态','地点分组','国家和地区','中国城市','来源'],...filtered().map(t=>[t.nct,t.posted,phases[t.phase],t.sponsor,t.title,t.interventions.join(' | '),t.status,groupNames[t.group]||'',(t.countries||[]).join(' | '),(t.china_cities||[]).join(' | '),'https://clinicaltrials.gov/study/'+t.nct])]
+ const body=rows.map(row=>row.map(c=>'"'+String(c).replace(/^[=+@-]/,"'$&").replaceAll('"','""')+'"').join(',')).join('\r\n')
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+body],{type:'text/csv;charset=utf-8'}));a.download='PharmaInsight-'+r.scope.target+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+}
+function topics(){
+ if(!r.topics)return ''
+ return '<article class="card"><h2>摘要主题索引</h2><p>只标注已召回片段中的英文词项。点击 PMID 查看原句，不推断疗效或全领域占比。</p>'+
+ (Object.entries(r.topics).map(([k,v])=>'<div class="entry"><strong>'+esc(k)+'</strong>　'+v.map(m=>'<button class="link" onclick="document.getElementById(\'paper-'+Number(m.pmid)+'\').scrollIntoView({block:\'center\'})">'+esc(m.word)+' · '+esc(m.pmid)+'</button>').join('　')+'</div>').join('')||'<small>没有可匹配的摘要片段。可联网检索更多证据。</small>')+'</article>'
+}
+function sources(){
+ return heading()+`<div class="stack"><section class="card"><h2>可复查的公开检索</h2><p>${links(r.registry,'ClinicalTrials.gov · 复筛前检索')}　 ·　 Europe PMC　${r.literature.map((url,i)=>links(url,r.annual[i].year)).join('　')}</p><small>来源链接指向当前检索结果，可能与快照不同。每年最多取前 12 条候选，按 PMID 去重。摘要片段按清洗后字符位置定位，题录不作摘要使用。</small></section>${topics()}<article class="card"><h2>相关文献 · ${r.abstract_count||0} 篇含摘要　<small>BM25 + TF-IDF · 按融合得分排序</small></h2>${papers()}</article></div>`
+}
+function papers(){return state.evidence_chunks.map(c=>{
+ const m=c.metadata,has=m.kind==='abstract'
+ return `<div class="entry paper" id="paper-${esc(m.pmid)}"><span class="tag">${has?'摘要片段':'仅题录'}</span>　${links(m.url,c.title.replace(/<[^>]*>/g,''))}<br><small>${c.year}　·　${esc(m.journal||'')}　·　PMID ${esc(m.pmid||c.doc_id.split('-')[2])}<span class="noprint">　·　检索分 ${c.score}</span>${has?'　·　摘要字符 '+(m.offset+1)+'–'+(m.offset+c.content.length):''}</small>${has?'<blockquote>'+esc(c.content)+'</blockquote>':''}</div>`
+ }).join('')}
+const reportLabels={BY48:'拜耳 2025 年报 · 第 48 页',BY:'拜耳在研药物清单'}
+function filing(k){
+ const d=r.business.docs[k]
+ return links(d.url,reportLabels[k]||d.company+' '+d.form)
+}
+function finance(includePipeline=true){
+ const b=r.business
+ return `<section class="card ir" id="finance"><div class="between"><h2>企业研发投入　·　2025 财年</h2><span class="tag">SEC 快照 ${esc(b.fetched.slice(0,10))}　/　拜耳年报</span></div>
+ <p>金额单位为百万，币种见表。研发强度为研发费用占集团收入或销售额的比例。同比基期为 2024 财年。</p>
+ <div class="scroll"><table><tr><th>企业披露</th><th>币种</th><th>收入 / 销售额</th><th>研发费用</th><th>研发同比</th><th>研发强度</th><th class="noprint">计算依据</th></tr>
+ ${b.rows.map((x,i)=>`<tr><td>${filing(x.source)}</td><td>${x.currency}</td><td>${fmt(x.values[1][0])}</td><td>${fmt(x.values[1][1])}</td><td>${x.growth>0?'+':''}${x.growth}%</td><td><b>${x.intensity}%</b></td><td class="noprint"><button class="link" onclick="ledger(${i})">查看计算过程</button></td></tr>`).join('')}</table></div>
+ <div class="irPrint"><h3>核算底稿　·　FY2024 基期</h3>${b.rows.map(x=>`<p>${esc(x.company)}　收入或销售额 ${fmt(x.values[0][0])}，研发费用 ${fmt(x.values[0][1])} 百万 ${x.currency}　${esc(b.docs[x.source].accession||'年报 p.60')}　${x.api?links(x.api,'Company Facts'):''}</p>`).join('')}</div>
+ <small>拜耳含非制药业务。Amgen 研发费用剔除收购的在研项目成本。集团投入无法直接分配到某一靶点。</small>
+ ${includePipeline?pipelineEvidence():""}</section>`
+}
+function pipelineEvidence(){
+ const b=r.business
+ const reference=b.reference.replace('仅作历史管线参照','仅反映年报披露时的研发进展')
+ return `<div class="drugEvidence"><h3>拜耳年报中的在研药物</h3>
+ <p>${esc(reference)}　${filing('BY48')}　${filing('BY')}</p>
+ ${b.assets.length?`<h3>本次试验中出现的重点药物</h3>
+ ${b.assets.map((x,i)=>`<div class="drugRow"><b>${esc(x.name)}</b><strong>${x.ids.length} 项</strong>
+ <span>${x.ids.map(n=>links('https://clinicaltrials.gov/study/'+n,n)).join(' ')||'未找到相关试验'}</span>
+ ${x.ids.length?`<button class="link noprint" onclick="pickAsset(${i},true)" aria-label="查看 ${esc(x.name)} 相关试验">查看试验 →</button>`:''}</div>`).join('')}
+ <small>按药名及别名检索，可能包含对照组或联合用药。同一试验可涉及多种药物，不能将各行相加，也不能据此判断药物权益归属。</small>`:''}</div>`
+}
+function ledger(i){
+ const x=r.business.rows[i],d=r.business.docs[x.source]
+ show(x.company+'　·　财务核算底稿',`<p>${filing(x.source)}　${esc(d.accession)}　${esc(d.filed)}</p><p>${x.api?links(d.index,'EDGAR Submissions')+'　'+links(x.api,'Company Facts'):'年报第 60 页 · 集团口径'}</p>
+ <table><tr><th>项目 · 百万 ${x.currency}</th><th>FY2024</th><th>FY2025</th></tr>${(x.tags||['Sales','Research and development expenses']).map((t,j)=>`<tr><td style="white-space:normal;overflow-wrap:anywhere">${esc(t)}</td><td>${fmt(x.values[0][j])}</td><td>${fmt(x.values[1][j])}</td></tr>`).join('')}</table><p class="callout">研发强度　${fmt(x.values[1][1])} ÷ ${fmt(x.values[1][0])} = ${x.intensity}%</p>`)
+}
+function deal(){
+ const d=r.business.deal
+ if(!d)return ''
+ return `<section class="card ir" id="deal"><div class="between"><h2>再鼎医药 × Mirati　｜　Adagrasib</h2><span class="tag">KRAS G12C　·　MRTX849</span></div>
+ <p>2021 年 5 月 28 日签约　·　大中华区（中国大陆、香港、澳门、台湾）　·　单位为百万美元</p>
+ <div class="metrics">${metric('合同首付款',d.upfront,'签约条款',3)}${metric('或有里程碑上限',d.limit,'取决于约定条件',5)}${metric('两项合计上限',d.cap,'不含分级销售提成',0)}${metric('开发里程碑入账',d.booked,'2022 年 · 已含在上限内',4)}</div>
+ <h3>从签约到收购　·　同一笔交易只计一次</h3>
+ <div class="entry"><b>2021　双方披露</b>　两份 8-K 的首付及里程碑上限一致。Mirati 保留部分共同商业化等权利。　${filing('Z21')}　${filing('M21')}</div>
+ <div class="entry"><b>2022　里程碑拆分</b>　开发及监管 ${d.dev} + 销售 ${d.sales} = ${d.limit}。　${filing('M22')}</div>
+ <div class="entry"><b>2023　费用核对</b>　已入账 ${d.booked} + 当时剩余潜在付款 ${d.remaining} = ${d.limit}。入账记录不足以证明实际付款。　${filing('Z23')}</div>
+ <div class="entry"><b>2024　主体变更</b>　BMS 于 1 月 23 日完成对 Mirati 的收购。　${filing('B24')}</div>
+ <p class="feedback"><b>待人工核查</b>　收购公告无法确认授权是否变更。立项前须核对最新协议及修订文件。大中华区授权范围与登记中的中国中心分开统计。</p></section>`
+}
+
+
+// 报告目录和章节共用同一份清单，缺少某类证据时自动连续编号。
+function annualFigure(){
+ const scale=k=>Math.max(1,...r.annual.map(y=>y[k]))
+ const bar=(v,k)=>`<td><div class="spark ${k}"><span><i style="width:${v/scale(k)*100}%"></i></span>${fmt(v)}</div></td>`
+ return `<table class="annualBars"><thead><tr><th>年度</th><th>首次公开试验（项）</th><th>主题文献（条）</th></tr></thead>
+ <tbody>${r.annual.map(y=>`<tr><td>${y.year}</td>${bar(y.trials,'trials')}${bar(y.papers,'papers')}</tr>`).join('')}</tbody></table>
+ <small>两列按各自峰值绘制。文献按发表年统计，不随试验分期、状态或突变条件筛选。</small>`
+}
+function sponsorProfile(){
+ const share=n=>r.total.trials?(100*n/r.total.trials).toFixed(1)+'%':'—'
+ const distribution=(label,rows,key,format)=>`<table><thead><tr><th>${label}</th><th>登记数</th><th>占比</th></tr></thead><tbody>${rows.map(x=>`<tr><td>${esc(format(x[key]))}</td><td>${x.n}</td><td>${share(x.n)}</td></tr>`).join('')}</tbody></table>`
+ const concentration=r.insights?.find(i=>i.source==='SQL-3')
+ return `<p>${esc(r.findings[1])}${esc(r.findings[2])}</p>
+ <div class="pair"><div>${distribution('登记分期',r.stages,'phase',v=>phases[v]||v)}</div>
+ <div>${distribution('牵头机构（最多 5 家）',r.sponsors.slice(0,5),'sponsor',v=>v)}</div></div>
+ <small>混合分期单列，每项试验只计一次。机构按登记原名统计，含医院和高校，同数并列。</small>
+ ${concentration?'<p>'+esc(concentration.text)+'</p>':''}${assets()}`
+}
+function reportSources(){
+ const refs=state.evidence_chunks
+ return `<p>${links(r.registry,'ClinicalTrials.gov')}　按首次公开年筛选干预性试验，复核标题或疾病字段后按 NCT 编号去重。可能包含多瘤种及健康参与者研究。</p>
+ <p>Europe PMC　${r.literature.map((u,i)=>links(u,r.annual[i]?.year||'检索式')).join('　')}　共命中 ${fmt(r.total.papers)} 条，以下列出 ${refs.length} 条检索证据，其中 ${refs.filter(c=>c.metadata.kind==='abstract').length} 条含摘要片段。</p>
+ <div class="noprint"><button class="link" onclick="method()">完整统计口径 ↗</button>　${state.sql_results.map((s,i)=>`<button class="link" onclick="sql(${i})">${esc(s.sql_id)}</button>`).join(' ')}</div>
+ <div class="references">${papers()}</div>`
+}
+function report(){
+ const w=state.work,x=r.scope,t=r.total,g=r.regions,b=r.business,d=b?.deal
+ const chapters=[]
+ function add(name,html,start=false){
+  const number=String(chapters.length+1).padStart(2,'0')
+  chapters.push({number,name,html,start})
+ }
+ const last=g?.annual.at(-1),prior=g?.annual.at(-2)
+ const end=r.annual.at(-1),before=r.annual.at(-2)
+ function change(a,b,unit){
+  const value=n=>unit==='%'?n.toFixed(1)+'%':fmt(n)+' '+unit
+  return a===b?'维持在 '+value(a):`由 ${value(a)}${b>a?'增至':'降至'} ${value(b)}`
+ }
+ const activity=before
+  ?`${before.year} 至 ${end.year} 年，全球新公开的临床试验${change(before.trials,end.trials,'项')}。同期相关文献${change(before.papers,end.papers,'条')}。`
+  :r.findings[0]
+ const regionalSummary=prior&&prior.share_pct!=null&&last.share_pct!=null
+  ?`${prior.year} 至 ${last.year} 年，设有中国中心的试验${change(prior.china,last.china,'项')}，占全球登记的比例${change(prior.share_pct,last.share_pct,'%')}。`
+  :r.insights?.find(i=>i.source==='regions')?.text||r.findings[4]
+ const highlights=[
+  ['研发趋势',activity],
+  g?['中国参与',regionalSummary]:['分期结构',r.findings[1]],
+  d?['授权条款',`Adagrasib 大中华区授权的首付款与里程碑付款合计最高 ${Number((d.cap/100).toFixed(4))} 亿美元，不含销售提成。实际付款与当前权益仍需核实。`]:['竞争格局',r.findings[2]]
+ ]
+ const points=highlights.filter(([,v])=>v).map(([k,v])=>`<div><b>${k}</b><span>${esc(v)}</span></div>`).join('')
+ add('研究要点',`<div class="takeaways">${points}</div>`)
+ add('临床试验与文献趋势',annualFigure()+comparison())
+ if(g)add('全球试验与中国参与情况',`<p>${esc(r.insights?.find(i=>i.source==='regions')?.text||'')}</p><p>在 ${g.china} 项列出中国中心的试验中，${g.joint} 项同时列出其他地区，${g.china_only} 项仅列中国。${g.partial_china?'另有 '+g.partial_china+' 项的其他地区信息待核。':''}</p>
+ ${geoTable(g)}<small>${geoNote}参与不明仍计入分母。</small>`,true)
+ add(b?'试验分期、申办方与重点药物':'试验分期与主要申办方',sponsorProfile()+(b?pipelineEvidence():''),!g)
+ if(b)add('企业研发投入对比',finance(false),true)
+ if(d)add('大中华区授权与里程碑核查',deal())
+ add('结论的适用范围与待核事项',`<div class="takeaways"><div><b>待核问题</b><span>${cite(r.hypothesis)}</span></div>
+ <div><b>如何核查</b><span>${g?'按 NCT 编号复查研究中心、招募状态与混合分期。':'逐项复查干预药物、研究分期和牵头机构。'}${d?'由商务与法务核对最新授权协议、修订文件和实际付款凭证。':''}</span></div>
+ <div><b>适用范围</b><span>登记量不能推断疗效、晋级率或市场份额。本报告供研发团队讨论，立项决策由负责人作出。</span></div></div>`,true)
+ if(w)add('版本与审核记录',collaboration())
+ add('数据来源与参考文献',reportSources(),state.evidence_chunks.some(c=>c.metadata.kind==="abstract") || w?.events.length>3)
+ const metrics=[['全球临床试验',fmt(t.trials)+' 项'],...(g?[['设有中国中心的试验',fmt(g.china)+' 项'],['中国参与占比',pctGeo(g)]]:[['牵头机构',fmt(t.sponsors)+' 家']]),['相关文献',fmt(t.papers)+' 条']]
+ const title=esc(x.target)+(x.mutation?' 突变':'')+' · '+esc(r.disease_label||'非小细胞肺癌')
+ return `<article id="report" class="card">
+ <div class="mast"><b>研发战略研究　 /　 ${esc(x.disease)}</b><span>${w?'<a class="noprint" href="#review">查看审核 ↓</a>　':''}${w?'V'+w.version+'　'+stage[w.status]:state.run_id==='overview'?'快照预览':'研究简报'}</span></div>
+ <h1>${title}研发趋势${b?'与竞争格局':''}</h1>
+ <div class="byline">${esc(yearsOf(x))} 年　 ·　 ${esc(pills(x))}　 ·　 ${r.source==='live'?'联网检索':'本地快照'} ${esc(r.fetched.slice(0,10))}</div>
+ <p class="question"><b>原始问题</b>　${esc(w?.title||state.original_query)}</p>
+ <div class="facts">${metrics.map(([label,value])=>`<div>${label}<strong>${value}</strong></div>`).join('')}</div>
+ <div class="readingLayout"><nav class="contents" aria-label="报告目录"><b>报告目录</b>${chapters.map(c=>`<a href="#ch${c.number}"><em>${c.number}</em>${c.name}</a>`).join('')}</nav>
+ <div class="chapterList">${chapters.map(c=>`<section id="ch${c.number}" class="chapter${c.start?' newSheet':''}"><h2><em>${c.number}</em>${c.name}<a class="noprint" href="#report">返回目录 ↑</a></h2>${c.html}</section>`).join('')}
+ </div></div><div class="byline">生成记录　${esc(state.llm_mode_used)}　 ·　 ${esc(state.run_id)}</div>
+ </article>`
+}
+async function evaluation(){
+ const e=await api('eval');if(view!==4)return
+ const pct=n=>Math.round(n*1000)/10+'%'
+ $('result').innerHTML=`<div class="between"><h2>研发情报评测</h2><span class="tag">离线回归 · ${e.total} 题</span></div>
+ <div class="metrics">${metric('任务通过',e.passed+'/'+e.total,'含拒答、澄清与记忆',4)}${metric('年度计数一致',pct(e.annual),'按独立标注逐年比对',0)}${metric('事实引用匹配',pct(e.match),'不含模型假设',2)}${metric('双轮一致',pct(e.stable),'终态与简报全文',5)}</div>
+ ${e.business?'<article class="card"><h2>商业情报核查　'+e.business.passed+' / '+e.business.total+'</h2><p>核对申报编号、财务口径、交易去重、里程碑拆分、资产关联和权益边界。</p></article>':''}
+ ${e.extended?'<article class="card"><h2>扩展验证　'+e.extended.passed+' / '+e.extended.total+'</h2><p>结构化筛选、否定语义、计划分支、澄清与证据回溯。独立于原有离线题库。</p></article>':''}
+ ${e.collaboration?'<div class="card"><h2>跨角色协作　'+e.collaboration.passed+' / '+e.collaboration.total+'</h2><p>检查草稿可见性、越权操作、退回、补充调研、归档只读与历史回看。</p></div>':''}
+ <div class="card"><h2>中外对照核验　${e.regional} / ${e.regional_total}</h2><p>逐年核对中国参与数量，复查跨地区、仅其他地区和地点缺失的登记数。</p></div>
+ <div class="card"><h2>在线模型格式检查</h2><p>${esc(e.live)}</p><small>仅验证引用编号与数值约束，研究假设仍需人工核对。模型测试与离线计数测试分开。</small></div>
+ <div class="card list"><h2>逐题结果</h2><div class="scroll"><table class="list"><tr><th>编号</th><th>调研任务</th><th>终态</th><th>试验数</th><th>结果</th></tr>${e.details.map(t=>`<tr><td>${t.id}</td><td>${esc(t.query)}</td><td>${t.status}</td><td>${t.n??'—'}</td><td><span class="${t.ok?'tag':'pill warn'}">${t.ok?'通过':esc(t.reason)}</span></td></tr>`).join('')}</table></div></div>`
+}
+function render(){
+ nav();layout();if(view===4){evaluation().catch(e=>$('result').textContent=e.message);return}
+ if(!state||state.status!=='completed'){$('result').innerHTML='<article class="card"><h2>请选择研究范围</h2><p>离线可查非小细胞肺癌 HER2、EGFR、KRAS。其他支持的组合需要联网。</p></article>';return}
+ $('result').innerHTML=[overview,pipeline,sources,report,null,regional,null,finance,deal][view]()
+ if(view===1)table()
+}
+function switchView(i,keep=false){
+ if(!canLeave())return
+ if(i===3)parent=null
+ view=i;if(!keep){filter='';geoSelection=null}
+ page=0;render();window.scrollTo({top:0})
+}
+let role='analyst',token='',parent=null,queue=[],bucket='all',writing=false,unsaved=false
+const names={analyst:'林晓 · 研发情报分析师',lead:'周宁 · 研发战略负责人'}
+const stage={draft:'草稿',submitted:'待负责人审核',returned:'已退回',archived:'已归档'}
+const actionText={create:'AI 初稿',save:'保存草稿',submit:'提交审核',return:'退回补充',revise:'补充调研',approve:'通过并归档'}
+const timeLabel=t=>new Date(t).toLocaleString('zh-CN',{hour12:false})
+const badge=s=>`<span class="tag mark ${s}">${stage[s]}</span>`
+const ref=w=>({task:w.task,version:w.version,revision:w.revision})
+function canLeave(){
+ if(busy||writing)return false
+ if(unsaved&&!confirm('尚有未保存的意见，确定离开吗？'))return false
+ unsaved=false;return true
+}
+function layout(){
+ const manager=role==='lead',board=view===6,hide=manager||board||view===3||view===4||view>=7
+ for(const id of ['intro','shortcuts','ask'])$(id).hidden=hide
+ $('progress').hidden=hide&&!parent
+ $('providerSelect').hidden=manager
+ $('engine').textContent=manager?'审核工作台':'模型'
+ $('new').hidden=manager;$('clear').hidden=manager
+ $('trace').hidden=$('print').hidden=board||!state||view===4
+ $('nav').hidden=board||(!state&&manager)
+ $('revision').hidden=!parent
+ $('identity').textContent=names[role]
+ $('inbox').classList.toggle('active',board&&bucket!=='archived')
+ $('archive').classList.toggle('active',board&&bucket==='archived')
+ $('scopeBar').innerHTML=state?.work&&!board&&view!==4&&view!==3?`<button class="scopeBar" onclick="switchView(3)"><b>V${state.work.version}　${stage[state.work.status]}</b>　${esc(state.work.title)}<span>查看调研报告 →</span></button>`:''
+}
+async function asRole(next,first=false){
+ if(!first&&!canLeave())return
+ const d=await api('role',{role:next})
+ role=d.role;token=d.token;sessionStorage.demoRole=role
+ state=r=parent=geoSelection=null;view=6
+ $('q').value='';$('progress').textContent='';$('memory').textContent=''
+ $('date').textContent='';$('origin').textContent='●　双角色演示'
+ $('switcher').value=role
+ await historyList()
+ if(first&&role==='analyst'&&!queue.length){
+  view=0;layout()
+  const preview=await api('overview')
+  if(state||busy||view!==0||role!=='analyst')return
+  state=preview;r=state.research;setScope();$('memory').textContent='公开快照预览 · 运行后可追问';render()
+ }else board(role==='lead'?'submitted':'all')
+}
+async function historyList(){
+ const at=token
+ const data=await api('tasks');if(at!==token)return
+ queue=data.tasks
+ $('history').innerHTML=queue.slice(0,12).map(t=>`<button title="${esc(t.title)}" onclick="openRun('${t.task}')">${esc(t.title)}<br><small style="color:#a4c5ca">V${t.version} · ${stage[t.status]}</small></button>`).join('')||'<small>暂无调研任务</small>'
+ $('todo').textContent=queue.filter(t=>role==='lead'?t.status==='submitted':['returned','draft'].includes(t.status)).length
+}
+function board(which='all'){
+ if(!canLeave())return
+ view=6;bucket=which;parent=null;nav();layout();window.scrollTo({top:0})
+ const archive=which==='archived'
+ $('crumb').textContent='/　'+(archive?'正式报告库':'任务中心')
+ const list=queue.filter(t=>which==='all'?t.status!=='archived':t.status===which)
+ const tabs=(role==='lead'?['submitted','returned','all']:['all','draft','returned','submitted'])
+ $('result').innerHTML=`<div class="between"><div><h1>${archive?'正式报告库':role==='lead'?'审核工作台':'我的调研任务'}</h1><p class="muted">${archive?'仅展示负责人确认的正式版本，历史版本与审核意见可追溯。':role==='lead'?'核对证据、查看分析师说明，决定退回或通过。':'跟进草稿、审核进度与负责人退回意见。'}</p></div><button onclick="refreshBoard()">刷新列表</button></div>
+ ${archive?'':`<div class="actions tabs">${tabs.map(k=>`<button class="${which===k?'primary':''}" onclick="board('${k}')">${k==='all'?'全部任务':stage[k]}　${queue.filter(t=>k==='all'?t.status!=='archived':t.status===k).length}</button>`).join('')}</div>`}
+ <div class="card list"><div class="scroll"><table class="tasks"><tr><th>调研任务</th><th>版本</th><th>状态</th><th>分析师</th><th>更新时间</th><th></th></tr>
+ ${list.map(t=>`<tr><td><strong>${esc(t.title)}</strong>${t.comment?'<small>'+esc(t.comment)+'</small>':''}</td><td>V${t.version}</td><td>${badge(t.status)}</td><td>林晓</td><td>${timeLabel(t.updated)}</td><td><button class="primary open" onclick="openRun('${t.task}')">${t.status==='submitted'&&role==='lead'?'开始审核':t.status==='returned'&&role==='analyst'?'处理退回':'查看报告'} →</button></td></tr>`).join('')}</table></div>
+ ${list.length?'':'<p class="muted">当前列表暂无任务。</p>'}</div>`
+}
+async function refreshBoard(){await historyList();board(bucket)}
+function loadReport(data,msg=''){
+ state=data;r=state.research;parent=geoSelection=null;unsaved=false
+ $('q').value='';$('progress').textContent='';setScope()
+ view=3;render();window.scrollTo({top:0});if(msg){$('notice').textContent=msg;$('notice').scrollIntoView({block:'center'})}
+}
+async function openRun(task,version){
+ if(!canLeave())return
+ const at=token
+ try{const data=await api('tasks/'+task+(version?'/'+version:''));if(at===token)loadReport(data)}catch(e){alert(e.message)}
+}
+function printReport(){
+ if(unsaved){alert('请先保存意见再导出');return}
+ window.print()
+}
+let openedForPrint=false
+window.onbeforeprint=()=>{const el=$('events');if(el){openedForPrint=!el.open;el.open=true}}
+window.onafterprint=()=>{if(openedForPrint&&$('events'))$('events').open=false;openedForPrint=false}
+function collaboration(){
+ const w=state.work
+ if(!w)return ''
+ const current=w.version===w.latest,writer=role==='analyst'
+ const prev=w.versions[w.version-2]
+ const actions=current&&writer&&w.status==='draft'?`<label class="field">分析师意见<textarea id="note" maxlength="3000" placeholder="说明发现、证据限制及需要负责人确认的事项…">${esc(w.note)}</textarea></label><div class="actions"><button id="save" onclick="act('save')">保存草稿</button><button id="send" class="primary" onclick="act('submit')">提交负责人审核 →</button></div>`:
+ current&&!writer&&w.status==='submitted'?`<div class="reviewGrid"><div><b>证据核查</b>${state.hitl.review_checklist.map(t=>`<label class="check"><input type="checkbox"> ${esc(t)}</label>`).join('')}</div><div><label class="field">负责人意见<textarea id="comment" maxlength="3000" placeholder="填写补充要求，或说明确认依据…"></textarea></label><div class="actions"><button id="reject" onclick="act('return')">退回补充</button><button id="approve" class="primary" onclick="act('approve')">通过并归档</button></div></div></div>`:
+ current&&writer&&w.status==='returned'?'<button id="revise" class="primary" onclick="revise()">根据意见补充调研 →</button>':''
+ return `<article class="card work" id="review"><div class="between"><div class="actions scopeTitle"><h2>${w.status==='archived'?'正式研究报告':'调研协作'}　V${w.version}</h2>${badge(w.status)}</div><div class="actions noprint">${w.versions.map(v=>`<button class="${v.version===w.version?'primary':''}" onclick="openRun('${w.task}',${v.version})">V${v.version} · ${stage[v.status]}</button>`).join('')}</div></div>
+
+ ${prev?`<div id="delta"><div class="feedback"><b>V${prev.version} 退回意见 · 周宁</b>　${esc(prev.comment)}</div>
+ <div class="scroll"><table><tr><th>版本与调研条件</th><th>全球登记</th><th>中国参与</th><th>中外共同参与</th></tr>${[prev,w].map(v=>`<tr><td>V${v.version}　${esc(v.question)}</td><td>${v.trials}</td><td>${v.china}</td><td>${v.joint}</td></tr>`).join('')}</table></div></div>`:''}
+ ${w.note&&!(writer&&w.status==='draft')?`<p class="human"><b>分析师意见 · 林晓</b>　${esc(w.note)}</p>`:''}
+ ${w.comment?`<p class="${w.status==='returned'?'feedback':'human'}"><b>负责人意见 · 周宁</b>　${esc(w.comment)}</p>`:''}
+ ${w.status==='archived'?`<small>归档编号　${w.task.slice(0,10).toUpperCase()}-V${w.version}　 ·　 归档时间　${timeLabel(w.updated)}　 ·　 只读</small>`:''}
+ ${w.note&&writer&&w.status==='draft'?'<p class="irPrint"><b>已保存的分析师意见</b>　'+esc(w.note)+'</p>':''}
+ <div class="noprint">${actions}<div id="notice" role="status"></div></div>
+ <details id="events"><summary>流转记录 · ${w.events.length} 次操作</summary>${w.events.map(e=>`<p><small>${timeLabel(e.at)}　V${e.version} <span>${esc(e.actor)}</span></small><b>${actionText[e.action]}</b> <span>${esc(e.detail)}</span></p>`).join('')}</details>
+ </article>`
+}
+async function act(action){
+ if(writing||busy)return
+ writing=true;$('switcher').disabled=true
+ try{
+ const data=await api('tasks/action',{...ref(state.work),action,text:($('note')||$('comment')).value,checked:[...document.querySelectorAll('.check input')].flatMap((el,i)=>el.checked?[i]:[])})
+ loadReport(data,{save:'草稿已保存',submit:'已交给周宁审核',return:'已退回林晓，等待补充调研',approve:'已收入正式报告库'}[action])
+ await historyList()
+ }catch(e){$('notice').textContent=e.message}
+ finally{writing=false;$('switcher').disabled=false}
+}
+function revise(){
+ const w=state.work;parent=ref(w)
+ $('revision').innerHTML=`<div class="feedback"><b>补充调研　V${w.version} → V${w.version+1}</b>　${esc(w.comment)}　<button onclick="openRun('${w.task}')">取消</button></div>`
+ $('q').value='';$('q').placeholder='已载入退回版本的范围，请输入补充条件，例如「只看 II 期和 III 期」'
+ $('progress').textContent='基于 V'+w.version+' 的研究范围重新检索，成功后创建新版本。'
+ switchView(state.research.scope.regional?5:0);$('q').focus()
+}
+function setScope(){
+ $('years').querySelector('.specific')?.remove()
+ if(r.scope.end!==2025||(r.scope.years && r.scope.years.length!==r.scope.end-r.scope.start+1)){
+   const o=new Option(yearsOf(r.scope),'range');o.className='specific';$('years').append(o)
+ }
+ $('origin').textContent=r.source==='live'?'●　临床与文献联网':'●　公开数据快照'
+ $('disease').value=r.disease_label||'非小细胞肺癌'
+ $('date').textContent=r.fetched.slice(0,10)+'　·　'+yearsOf(r.scope)
+ $('topic').value=r.scope.target
+ $('years').value=!$('years').querySelector('.specific')?r.scope.end-r.scope.start+1:'range'
+}
+function pills(x){
+ const phase=a=>a.map(n=>phases[n]+' 期').join(' 或 ')
+ return [x.phases.length?(x.exact_phase?'严格 ':'含 ')+phase(x.phases):'全部分期',
+ x.exclude_phases?.length?'排除 '+phase(x.exclude_phases):'',
+ ...(x.statuses||[]).map(k=>trialStatus[k]||k),...(x.exclude_statuses||[]).map(k=>'排除'+(trialStatus[k]||k))].filter(Boolean).join(' · ')
+}
+const yearsOf=x=>x.years&&x.years.length!==x.end-x.start+1?x.years.join('、'):x.start===x.end?x.start:x.start+' – '+x.end
+function insightPanel(){
+ if(!r.insights?.length)return ''
+ return '<section class="briefing"><div class="between"><b>研发观察</b><button class="link noprint" onclick="showEvidence()">核对计算依据 ↗</button></div>'+r.insights.map(i=>'<div><strong>'+esc(i.title)+'</strong><span>'+esc(i.text)+'</span></div>').join('')+'</section>'
+}
+function showEvidence(){
+ show('计算依据 · '+r.scope.target,r.insights.map(i=>'<div class="entry"><b>'+esc(i.title)+'</b><p>'+esc(i.text)+'</p>'+
+ (i.source.startsWith('SQL-')?'<button class="link" onclick="sql('+ (Number(i.source.slice(4))-1)+')">查看 '+esc(i.source)+' ↗</button>':'')+
+ (i.source==='regions'?geoTable(r.regions):'')+
+ (i.ids.length?'<details><summary>查看 '+i.ids.length+' 条原始登记</summary>'+i.ids.map(id=>links('https://clinicaltrials.gov/study/'+id,id)).join('　')+'</details>':'')+'</div>').join(''))
+}
+function planList(plan){
+ return '<ol class="steps">'+plan.map(p=>'<li>'+esc(p.action)+(p.result?'<small>　'+esc(p.result)+'</small>':'')+'</li>').join('')+'</ol>'
+}
+async function research(query){
+ if(role!=='analyst'||!query.trim()||!canLeave())return
+ $('q').value=query
+ const current=token
+ try{
+ const data=await api('plan',{query,session,parent})
+ if(token!==current||query!==$('q').value)return
+ if(!data.scope){
+ show(data.choices?.length?'请确认研究范围':'需要调整研究问题','<p>'+esc(data.message)+'</p><div class="actions">'+(data.choices||[]).map(([label],i)=>'<button class="primary choice" data-i="'+i+'">'+esc(label)+'</button>').join('')+'</div><p><small>尚未发起检索或创建报告。可关闭窗口修改原问题。</small></p>')
+ document.querySelectorAll('.choice').forEach(btn=>btn.onclick=()=>{$('modal').close();research(data.choices[Number(btn.dataset.i)][1])})
+ return
+ }
+ const x=data.scope
+ show('确认研究范围与执行计划','<p>'+esc(query)+'</p><div class="callout"><strong>'+esc([x.target,...x.compare].join(' / '))+'　'+esc(data.disease)+'　'+esc(yearsOf(x))+'</strong><br>'+esc(pills(x))+(x.mutation?' · 突变筛选':'')+(x.regional?' · 全球与中国参与':'')+(x.business?' · 企业与商业使用披露快照':'')+'</div><h3>'+(data.online?'联网检索公开数据':'使用本地快照')+'</h3>'+planList(data.plan)+'<p><small>仅执行列出的筛选条件。登记状态取自采集日。分期与状态仅作用于试验。'+(data.online?'临床与文献实时检索。':'离线文献仅检索题录。')+'</small></p><div class="actions"><button id="confirmRun" class="primary">确认并执行 →</button><button onclick="document.getElementById(\'modal\').close()">修改条件</button></div>')
+ $('confirmRun').onclick=()=>{$('modal').close();executeResearch(query,x)}
+ }catch(e){$('progress').textContent=e.message}
+}
+
+async function executeResearch(query,confirmed){
+ if(role!=='analyst'||!query.trim()||!canLeave())return
+ window.scrollTo({top:0})
+ $('scopeBar').innerHTML=''
+ $('result').innerHTML='<article class="card" style="padding:32px"><h2>正在准备调研数据</h2><p id="stageInfo"></p><div class="track"><i id="stageMeter" style="width:8%;transition:width .45s;background:#078f80"></i></div><div id="doneSteps"></div></article>'
+ $('switcher').disabled=true;busy=true;$('run').disabled=true;$('q').value=query;$('progress').textContent='正在分析调研范围…'
+ try{
+ const response=await fetch('/api/query/stream',{method:'POST',headers:{'Content-Type':'application/json','X-Demo-Session':token},body:JSON.stringify({query,session,parent,confirmed,provider:$('providerSelect').value})})
+ const reader=response.body.getReader(),decoder=new TextDecoder()
+ let buf='',final
+ while(true){let {done,value}=await reader.read();if(done)break
+ buf+=decoder.decode(value,{stream:true});const parts=buf.split('\n\n');buf=parts.pop()
+ for(const msg of parts){const [type,data]=msg.split('\n'),p=JSON.parse(data.slice(6))
+ if(type==='event: node_start'&&p.node!=='researcher_agent')$('progress').textContent='正在执行　'+nodes[p.node]+' …'
+ if(type==='event: node_done'&&$('stageMeter')){
+ $('stageMeter').style.width=(Math.min(100,p.step*16))+'%'
+ $('doneSteps').insertAdjacentHTML('beforeend',`<div class="entry"><span class="tag">${nodes[p.node]}</span>　${esc(p.summary)}　<small>${p.latency_ms} ms</small></div>`)
+ }
+ if(type==='event: node_start'&&$('stageInfo'))$('stageInfo').textContent=nodes[p.node]+'…'
+ if(type==='event: node_done'&&p.node==='think_and_plan')$('progress').textContent=p.summary
+ if(type==='event: error')throw Error(p.error)
+ if(type==='event: final')final=p}}
+ if(!final)throw Error('请求中断')
+ geoSelection=null;state=final;r=state.research;view=0;measure='trials';filter='';page=0
+ if(state.status==='completed'){
+ if(parent){parent=null;view=3}else primaryNav();setScope();$('memory').textContent='会话 · '+r.scope.target+'　'+(state.memory.style||'可继续追问')
+ $('progress').textContent=(state.memory.recalled?'已沿用上一轮研究范围　·　':'')+query+'　 /　'+state.llm_mode_used+'　·　原始检索 '+r.raw_count+' 项，复筛 '+r.total.trials+' 项'
+ $('q').value='';$('q').placeholder='追问，例如「只看 II 期和 III 期」';historyList()
+ }else{$('progress').textContent=state.final_answer;if(state.status!=='blocked')$('memory').textContent=''}
+ render();window.scrollTo({top:0})
+ }catch(e){$('progress').textContent=e.message;state=null;r=null;render()}
+ finally{$('switcher').disabled=false;busy=false;$('run').disabled=false}
+}
+$('ask').onsubmit=e=>{e.preventDefault();research($('q').value)}
+$('apply').onclick=()=>research($('topic').value+' '+$('disease').value+($('years').value==='range'?$('years').selectedOptions[0].text:'近'+$('years').value+'年')+'研发趋势及申办方')
+$('shortcuts').querySelectorAll('button').forEach(el=>el.onclick=()=>research(el.textContent))
+$('trace').onclick=()=>{
+ if(!state)return
+ show('调研执行轨迹',planList(r?.execution||[])+state.traces.map(t=>`<div class="entry"><div class="between"><strong>0${t.step}　${nodes[t.node]}</strong><span class="tag">${t.latency_ms} ms</span></div><small>${esc(t.summary)}</small></div>`).join('')+
+ `<p>事实引用匹配　${Math.round(state.citation_grounding_rate*100)}%　 ·　假设须人工核验</p>`+state.sql_results.map((s,i)=>`<button onclick="sql(${i})">${s.sql_id}</button>`).join(''))
+}
+async function reset(all){
+ if(!canLeave())return
+ parent=null;await api('memory/clear',all?{owner}:{owner,session})
+ session=sessionStorage.insightSession=uid();state=null;r=null;$('q').value='';$('q').placeholder='请输入新的调研任务';$('memory').textContent='';$('progress').textContent=all?'已清除偏好与会话范围，保留历史报告。':'新会话 · 请指定研究靶点。';switchView(0);$('q').focus()
+}
+$('new').onclick=()=>reset(false);$('clear').onclick=()=>reset(true)
+async function boot(){
+ nav();const h=await api('health')
+ $('providerSelect').innerHTML=h.providers.filter(p=>p.available).map(p=>`<option value="${p.name}" ${p.name===h.default_provider?'selected':''}>${esc(p.name==='mock'?'规则摘要 · Mock':p.label)}</option>`).join('')
+ await asRole(sessionStorage.demoRole==='lead'?'lead':'analyst',true)
+}
+$('switcher').onchange=async e=>{const next=e.target.value;e.target.value=role;await asRole(next)}
+$('result').addEventListener('input',e=>{if(['note','comment'].includes(e.target.id))unsaved=true})
+window.onbeforeunload=e=>{if(unsaved){e.preventDefault();e.returnValue=''}}
+boot().catch(e=>$('progress').textContent='读取失败 · '+e.message)
+</script></body></html>

@@ -1,0 +1,18 @@
+{
+  "method": "公开原文定点人工摘录，金额单位为百万原币，非自动更新",
+  "bayer": {
+    "report": "https://www.bayer.com/sites/default/files/2026-03/bayer-annual-report-2025.pdf",
+    "sha256": "e58d59d4e475eb09efa1d2d26c126b25df5d7ebc539be9b5643f5bf307dc143f",
+    "pipeline": "https://www.bayer.com/en/portfolio/pharmaceuticals/pharma-innovation/pipeline-overview",
+    "BY60": {"company":"Bayer","source":"BY60","currency":"EUR","values":[[46606,6209],[45575,5769]]},
+    "BY48": {"name":"Sevabertinib","target":"HER2","indication":"激活突变晚期 NSCLC 一线","phase":"III"}
+  },
+  "license": {
+    "asset":"Adagrasib","signed":"2021-05-28","territory":"Greater China","currency":"USD",
+    "Z21":{"accession":"0001193125-21-177816","section":"Item 1.01","upfront":65,"milestones":273},
+    "M21":{"accession":"0001193125-21-177916","section":"Item 1.01","upfront":65,"milestones":273},
+    "M22":{"accession":"0001628280-23-005576","section":"Zai Agreement","development_regulatory":93,"sales":180},
+    "Z23":{"accession":"0001628280-24-007235","section":"Mirati","milestone_expense_2022":10,"potential_remaining":263},
+    "B24":{"company":"BMS","form":"收购完成公告","filed":"2024-01-23","url":"https://news.bms.com/news/details/2024/Bristol-Myers-Squibb-Completes-Acquisition-of-Mirati-Therapeutics-Strengthening-and-Diversifying-Oncology-Portfolio/"}
+  }
+}
