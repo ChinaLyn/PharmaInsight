@@ -2,6 +2,8 @@
 
 从 KRAS 调研计划到跨角色审核，追踪报告如何退回、修订与归档。
 
+[配置自己的 API Key 或本地模型](#配置自己的模型)
+
 [![点击播放 PharmaInsight 项目演示](demo/cover.jpg)](https://chinalyn.github.io/PharmaInsight/)
 
 **[▶ 在线播放 · 04:25](https://chinalyn.github.io/PharmaInsight/)** · [下载 MP4](https://github.com/ChinaLyn/PharmaInsight/raw/refs/heads/main/demo/PharmaInsight.mp4) · [演示目录](demo/)
@@ -41,6 +43,55 @@ python -m src.web.server
 - Windows PowerShell：`$env:WEB_PORT=8081; python -m src.web.server`
 
 > 角色切换仅供可信单机演示，未集成企业账号认证。
+
+### 配置自己的模型
+
+**只体验审批流程**可直接使用 Mock 和随仓库提供的样例，无需密钥或自备数据库。要用真实模型，在下载并解压后的项目根目录执行 `cp .env.example .env`（Windows PowerShell 用 `Copy-Item .env.example .env`）。已有 `.env` 时直接编辑。下方示例请替换同名配置，密钥只填在自己的 `.env` 中，切勿提交。 修改后重启工作台，页面中的模型选择也要与配置一致。
+
+**云端 DeepSeek**　用自己的账号在服务商控制台创建密钥，填入以下配置，页面选择 DeepSeek。
+
+```dotenv
+LLM_PROVIDER=deepseek
+DEEPSEEK_API_KEY=替换为你的DeepSeek密钥
+DEEPSEEK_MODEL=deepseek-chat
+```
+
+其他 OpenAI 兼容服务可设 `LLM_PROVIDER=openai`，填入自己的 `OPENAI_BASE_URL`、`OPENAI_MODEL` 和 `OPENAI_API_KEY`。
+
+**本机 Ollama**　在运行项目的电脑上安装 [Ollama](https://ollama.com/download) 并启动应用。命令行安装可用 `ollama serve` 启动，服务已运行时跳过。另开终端执行以下命令。
+
+```sh
+ollama list
+# 已有合适模型可跳过下载
+ollama pull qwen3-vl:8b-instruct
+curl http://127.0.0.1:11434/api/tags
+```
+
+把下面的示例模型名换成你在 `ollama list` 中看到的完整名称（含标签）。
+
+```dotenv
+LLM_PROVIDER=ollama
+OLLAMA_BASE_URL=http://127.0.0.1:11434
+OLLAMA_MODEL=qwen3-vl:8b-instruct
+LLM_TIMEOUT_SECONDS=180
+```
+
+页面选择 Ollama，无需密钥。这里使用原生接口，程序会自动追加 `/api/chat`，地址末尾不要加 `/v1`。若只想用本地模型，避免选择 Auto，它会优先尝试可用的云端模型。实时检索临床和文献数据仍会联网。
+
+**验证模型**　在项目根目录运行以下命令，检查实际返回的模型标识。若显示 `mock_fallback`，说明系统回退到了模板生成，请检查服务地址、模型名和超时设置。
+
+```sh
+python3 -c 'from src.llm_client import LLMClient; print(LLMClient().chat("只回复 OK", "测试")[1])'
+```
+
+**用 Docker 连接自己电脑上的 Ollama**　先按上面填写 .env，再运行以下命令。云端模式可去掉 `--add-host` 及 `-e OLLAMA_BASE_URL=...`，保留 `--env-file .env`。
+
+```sh
+docker build -t pharmainsight .
+docker run --rm --env-file .env --add-host=host.docker.internal:host-gateway -e OLLAMA_BASE_URL=http://host.docker.internal:11434 -p 127.0.0.1:8080:8080 pharmainsight
+```
+
+容器内的 `host.docker.internal` 指向运行 Docker 的电脑。直接用 Python 在本机运行时改用 `127.0.0.1`。若模型在另一台机器，换成你有权访问的服务地址和端口。Linux 上若宿主机能访问但容器连接失败，请检查 Ollama 的监听地址及防火墙，仅允许受信任的网络访问，避免将 11434 端口暴露到公网。 上述容器删除后不会保留任务历史。
 
 ### 其他入口
 
